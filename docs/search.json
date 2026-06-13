@@ -1,0 +1,16 @@
+[
+  {
+    "objectID": "slides.html#first-slide",
+    "href": "slides.html#first-slide",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "First slide",
+    "text": "First slide\n\nlibrary(tidyverse)\nlibrary(nhanesA)"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "INTERSECTIONS - NHANES - Perspectives of Survey Methodology and Health Policy",
+    "section": "",
+    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+  }
+]
