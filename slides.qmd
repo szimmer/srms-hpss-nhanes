@@ -1,0 +1,20 @@
+---
+title: "NHANES: Design, data, and analysis"
+author: "Stephanie Zimmer, RTI International"
+format: 
+    revealjs:
+        theme: dracula
+slide-number: true
+execute: 
+  echo: true
+  include: true
+---
+
+## First slide
+
+```{r}
+#| label: load-packages
+
+library(tidyverse)
+library(nhanesA)
+```
