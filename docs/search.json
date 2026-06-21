@@ -1,16 +1,114 @@
 [
   {
-    "objectID": "slides.html#first-slide",
-    "href": "slides.html#first-slide",
+    "objectID": "slides.html#nhanes-history",
+    "href": "slides.html#nhanes-history",
     "title": "NHANES: Design, data, and analysis",
-    "section": "First slide",
-    "text": "First slide\n\nlibrary(tidyverse)\nlibrary(nhanesA)"
+    "section": "NHANES History",
+    "text": "NHANES History\n\n1960s: National Health Examination Survey (NHES) I, II, III\n1970s - 1990s: National Health and Nutrition Examination Survey (NHANES) I, II, III\n1999 - present: Continuous NHANES\n\n\n\nNHES I studied chronic disease of adults aged 18-79\nNHES II studied growth and development of children age 6-11\nNHES II studied growth and development of children age 12-17\nNHANES added nutrition, covered most ages\nContinuous NHANES is a rolling survey, with data released in 2-year cycles"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "INTERSECTIONS - NHANES - Perspectives of Survey Methodology and Health Policy",
-    "section": "",
-    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+    "objectID": "slides.html#nhanes-data---like-non-other",
+    "href": "slides.html#nhanes-data---like-non-other",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "NHANES data - like non-other",
+    "text": "NHANES data - like non-other\n\nExam modules change over time but much in common across cycles including audiometry, blood pressure, body measures, oral health, and vision\nLab data include blood and urine tests for a variety of biomarkers, including cholesterol, glucose, lead, and more\nDietary data include 24-hour dietary recall and data about supplement use\n\n\n\nOnly national survey with physical examination, laboratory data, and dietary recall data\nPlus demographic and questionnaire data on a variety of topics, including health conditions, health behaviors, and more"
+  },
+  {
+    "objectID": "slides.html#loading-packages",
+    "href": "slides.html#loading-packages",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Loading packages",
+    "text": "Loading packages\n\nlibrary(tidyverse)\nlibrary(nhanesA)\nlibrary(srvyr)"
+  },
+  {
+    "objectID": "slides.html#continuous-nhanes-design-august-2021-august-2023",
+    "href": "slides.html#continuous-nhanes-design-august-2021-august-2023",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Continuous NHANES design: August 2021-August 2023",
+    "text": "Continuous NHANES design: August 2021-August 2023\n\n30 primary sampling units (PSUs) made up of counties\nDwelling units (DUs) sampled with PSUs\nAll people age 0-19 and 60+ years and older selected. Selected 1 or 2 people 20-59 years\nNote: this design differs from other cycles to reduce contacts due to COVID-19 pandemic\n\n\n\n\nTalking about most recent finished cycle (August 2021-August 2023)\n\n\n\nhttps://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023"
+  },
+  {
+    "objectID": "slides.html#continuous-nhanes-design-2017---march-2020",
+    "href": "slides.html#continuous-nhanes-design-2017---march-2020",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Continuous NHANES design: 2017 - March 2020",
+    "text": "Continuous NHANES design: 2017 - March 2020\n\n\nhttps://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf"
+  },
+  {
+    "objectID": "slides.html#sample-design-august-2021-august-2023",
+    "href": "slides.html#sample-design-august-2021-august-2023",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Sample design: August 2021-August 2023",
+    "text": "Sample design: August 2021-August 2023\n\n30 primary sampling units (PSUs) made up of counties\nDwelling units (DUs) sampled with PSUs\nAll people age 0-19 and 60+ years and older selected. Selected 1 or 2 people 20-59 years\nNote: this design differs from other cycles to reduce contacts due to COVID-19 pandemic\n\n\n\nTalking about most recent finished cycle (August 2021-August 2023)\nJust an overview of the design, awaiting detailed documentation"
+  },
+  {
+    "objectID": "slides.html#design-2015-2018-2017-2020---first-stage",
+    "href": "slides.html#design-2015-2018-2017-2020---first-stage",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Design: 2015-2018 & 2017-2020 - first stage",
+    "text": "Design: 2015-2018 & 2017-2020 - first stage\n\nStates stratified into 4 groups based on health indices and split by region to form 14 major strata\nMajor strata further divided into 4 minor strata based on demographics\nPSUs sampled PPS1 to oversample key subgroups\n2015-2018: each year nationally representative. 2019-2022: each 2-year period nationally representative\n15 PSUs fielded in each of 2017, 2018, and 2019. 3 PSUs fielded in 2020.\n\n\n\n2015-2018 was one sample and 2019-2022 was intended to be another sample, both nationally representative, but the pandemic interrupted data collection in March 2020.\nThe first stage slightly differed in oversampling but subsequent stages were the same\nSubgroups included Black, non-Hispanic, Asian and low income populations\n\n\nProbability proportional to size"
+  },
+  {
+    "objectID": "slides.html#design-2015-2018-2017-2020---second-stage",
+    "href": "slides.html#design-2015-2018-2017-2020---second-stage",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Design: 2015-2018 & 2017-2020 - second stage",
+    "text": "Design: 2015-2018 & 2017-2020 - second stage"
+  },
+  {
+    "objectID": "slides.html#footnotes",
+    "href": "slides.html#footnotes",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nhttps://archive.cdc.gov/#/details?url=https://www.cdc.gov/nchs/nhanes/history.htm\nProbability proportional to size"
+  },
+  {
+    "objectID": "slides.html#the-end",
+    "href": "slides.html#the-end",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "The end",
+    "text": "The end"
+  },
+  {
+    "objectID": "slides.html#references",
+    "href": "slides.html#references",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "References",
+    "text": "References\n\nNHANES history: https://archive.cdc.gov/#/details?url=https://www.cdc.gov/nchs/nhanes/history.htm\nData components:\n\nExam: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Examination\nLab: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Laboratory\nDietary: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Dietary\n\n2021-2023 Design: https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023\n\n2017-2020 Design: https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf"
+  },
+  {
+    "objectID": "slides.html#sample-design-2015-2018-2017-2020---first-stage",
+    "href": "slides.html#sample-design-2015-2018-2017-2020---first-stage",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Sample design: 2015-2018 & 2017-2020 - first stage",
+    "text": "Sample design: 2015-2018 & 2017-2020 - first stage\n\nPSUs made by counties, groups of tracts within counties, or adjacent of counties\nStates stratified into 4 groups based on health indices and split by region to form 14 major strata\nMajor strata further divided into 4 minor strata based on demographics\nPSUs sampled PPS1 to oversample key subgroups. Some certainty PSUs due to large MOS\n2015-2018: each year nationally representative. 2019-2022: each 2-year period nationally representative\n15 PSUs fielded in each of 2017, 2018, and 2019. 3 PSUs fielded in 2020.\n\n\n\n2015-2018 was one sample and 2019-2022 was intended to be another sample, both nationally representative, but the pandemic interrupted data collection in March 2020.\nThe first stage slightly differed in oversampling but subsequent stages were the same\nSubgroups included Black, non-Hispanic, Asian and low income populations\n\n\nProbability proportional to size"
+  },
+  {
+    "objectID": "slides.html#sample-design-2015-2018-2017-2020---second-stage",
+    "href": "slides.html#sample-design-2015-2018-2017-2020---second-stage",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Sample design: 2015-2018 & 2017-2020 - second stage",
+    "text": "Sample design: 2015-2018 & 2017-2020 - second stage\n\nSSUs/segments made by census blocks or groups of contiguous blocks\nSampled PPS using same oversampling as first stage\nSorted by density of minority populations prior to sampling to implicitly stratify\n24 SSUs selected per non-certainty PSU. Varying number of segments per certainty PSU"
+  },
+  {
+    "objectID": "slides.html#sample-design-2015-2018-2017-2020---third-stage",
+    "href": "slides.html#sample-design-2015-2018-2017-2020---third-stage",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Sample design: 2015-2018 & 2017-2020 - third stage",
+    "text": "Sample design: 2015-2018 & 2017-2020 - third stage\n\nDwelling units (DUs) are single-family homes, apartments, and noninstitutional group quarters such as dormitories or shelters\nDUs were listed in each segment to construct sampling frame\nDU sample size varied by segment with subsamples released based on response rates"
+  },
+  {
+    "objectID": "slides.html#sample-design-2015-2018-2017-2020---fourth-stage",
+    "href": "slides.html#sample-design-2015-2018-2017-2020---fourth-stage",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Sample design: 2015-2018 & 2017-2020 - fourth stage",
+    "text": "Sample design: 2015-2018 & 2017-2020 - fourth stage\n\nSelected DUs screened for eligible people\nRace and Hispanic origin, sex, age category, and income collected for each eligible person\nPeople sampled based on the target domain sizes\n\n\n\nEligible people include those living in the DU as a primary residence. Must be part of the civilian, non-institutionalized population of the US. Active duty military are excluded"
+  },
+  {
+    "objectID": "slides.html#data-structure-weights",
+    "href": "slides.html#data-structure-weights",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Data structure & weights",
+    "text": "Data structure & weights\n\n\nSpoke about the data overall and the design - let’s talk about how to use the public use data"
   }
 ]

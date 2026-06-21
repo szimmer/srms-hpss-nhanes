@@ -4,17 +4,132 @@ author: "Stephanie Zimmer, RTI International"
 format: 
     revealjs:
         theme: dracula
+        width: 1920
+        height: 1080
+        margin: 0.1
 slide-number: true
 execute: 
   echo: true
   include: true
 ---
 
-## First slide
+# Introduction
+
+## NHANES History
+
+- 1960s: National Health Examination Survey (NHES) I, II, III
+- 1970s - 1990s: National Health and Nutrition Examination Survey (NHANES) I, II, III
+- 1999 - present: Continuous NHANES
+
+::: {.notes}
+- NHES I studied chronic disease of adults aged 18-79
+- NHES II studied growth and development of children age 6-11
+- NHES II studied growth and development of children age 12-17
+- NHANES added nutrition, covered most ages
+- Continuous NHANES is a rolling survey, with data released in 2-year cycles
+:::
+
+## NHANES data - like non-other
+
+
+- Exam modules change over time but much in common across cycles including audiometry, blood pressure, body measures, oral health, and vision
+- Lab data include blood and urine tests for a variety of biomarkers, including cholesterol, glucose, lead, and more
+- Dietary data include 24-hour dietary recall and data about supplement use
+
+
+::: {.notes}
+- Only national survey with physical examination, laboratory data, and dietary recall data
+- Plus demographic and questionnaire data on a variety of topics, including health conditions, health behaviors, and more
+:::
+
+## Sample design: August 2021-August 2023
+
+- 30 primary sampling units (PSUs) made up of counties
+- Dwelling units (DUs) sampled with PSUs
+- All people age 0-19 and 60+ years and older selected. Selected 1 or 2 people 20-59 years
+- Note: this design differs from other cycles to reduce contacts due to COVID-19 pandemic
+
+::: {.notes}
+- Talking about most recent finished cycle (August 2021-August 2023)
+- Just an overview of the design, awaiting detailed documentation
+:::
+
+## Sample design: 2015-2018 & 2017-2020 - first stage
+
+- PSUs made by counties, groups of tracts within counties, or adjacent of counties
+- States stratified into 4 groups based on health indices and split by region to form 14 major strata
+- Major strata further divided into 4 minor strata based on demographics
+- PSUs sampled PPS^[Probability proportional to size] to oversample key subgroups. Some certainty PSUs due to large MOS
+- 2015-2018: each year nationally representative. 2019-2022: each 2-year period nationally representative 
+- 15 PSUs fielded in each of 2017, 2018, and 2019. 3 PSUs fielded in 2020.
+
+
+::: {.notes}
+- 2015-2018 was one sample and 2019-2022 was intended to be another sample, both nationally representative, but the pandemic interrupted data collection in March 2020. 
+- The first stage slightly differed in oversampling but subsequent stages were the same
+- Subgroups included Black, non-Hispanic, Asian and low income populations
+:::
+
+## Sample design: 2015-2018 & 2017-2020 - second stage
+
+- SSUs/segments made by census blocks or groups of contiguous blocks
+- Sampled PPS using same oversampling as first stage
+- Sorted by density of minority populations prior to sampling to implicitly stratify
+- 24 SSUs selected per non-certainty PSU. Varying number of segments per certainty PSU 
+
+## Sample design: 2015-2018 & 2017-2020 - third stage
+
+- Dwelling units (DUs) are single-family homes, apartments, and noninstitutional group quarters such as dormitories or shelters
+- DUs were listed in each segment to construct sampling frame
+- DU sample size varied by segment with subsamples released based on response rates
+
+
+## Sample design: 2015-2018 & 2017-2020 - fourth stage
+
+- Selected DUs screened for eligible people
+- Race and Hispanic origin, sex, age category, and income collected for each eligible person
+- People sampled based on the target domain sizes
+
+::: {.notes}
+- Eligible people include those living in the DU as a primary residence. Must be part of the civilian, non-institutionalized population of the US. Active duty military are excluded
+:::
+
+# A bit of R
+
+## Data structure & weights
+
+
+::: {.notes}
+- Spoke about the data overall and the design - let's talk about how to use the public use data
+:::
+
+
+
+## Loading packages
+
+
 
 ```{r}
 #| label: load-packages
 
 library(tidyverse)
 library(nhanesA)
+library(srvyr)
 ```
+
+# The end
+
+## References {.smaller}
+
+- NHANES history: [https://archive.cdc.gov/#/details?url=https://www.cdc.gov/nchs/nhanes/history.htm](https://archive.cdc.gov/#/details?url=https://www.cdc.gov/nchs/nhanes/history.htm)
+
+- Data components:
+    - Exam: [https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Examination](https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Examination)
+    - Lab: [https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Laboratory](https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Laboratory)
+    - Dietary: [https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Dietary](https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Dietary)
+
+- 2021-2023 Design: [https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023)
+
+2017-2020 Design: [https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf](https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf)
+
+

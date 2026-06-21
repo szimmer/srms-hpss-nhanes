@@ -204,15 +204,208 @@ Stephanie Zimmer, RTI International
 </div>
 
 </section>
-<section id="first-slide" class="slide level2">
-<h2>First slide</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a></a><span class="fu">library</span>(nhanesA)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-
+<section>
+<section id="introduction" class="title-slide slide level1 center">
+<h1>Introduction</h1>
 
 </section>
+<section id="nhanes-history" class="slide level2">
+<h2>NHANES History</h2>
+<ul>
+<li>1960s: National Health Examination Survey (NHES) I, II, III</li>
+<li>1970s - 1990s: National Health and Nutrition Examination Survey (NHANES) I, II, III</li>
+<li>1999 - present: Continuous NHANES</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>NHES I studied chronic disease of adults aged 18-79</li>
+<li>NHES II studied growth and development of children age 6-11</li>
+<li>NHES II studied growth and development of children age 12-17</li>
+<li>NHANES added nutrition, covered most ages</li>
+<li>Continuous NHANES is a rolling survey, with data released in 2-year cycles</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="nhanes-data---like-non-other" class="slide level2">
+<h2>NHANES data - like non-other</h2>
+<ul>
+<li>Exam modules change over time but much in common across cycles including audiometry, blood pressure, body measures, oral health, and vision</li>
+<li>Lab data include blood and urine tests for a variety of biomarkers, including cholesterol, glucose, lead, and more</li>
+<li>Dietary data include 24-hour dietary recall and data about supplement use</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>Only national survey with physical examination, laboratory data, and dietary recall data</li>
+<li>Plus demographic and questionnaire data on a variety of topics, including health conditions, health behaviors, and more</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="sample-design-august-2021-august-2023" class="slide level2">
+<h2>Sample design: August 2021-August 2023</h2>
+<ul>
+<li>30 primary sampling units (PSUs) made up of counties</li>
+<li>Dwelling units (DUs) sampled with PSUs</li>
+<li>All people age 0-19 and 60+ years and older selected. Selected 1 or 2 people 20-59 years</li>
+<li>Note: this design differs from other cycles to reduce contacts due to COVID-19 pandemic</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>Talking about most recent finished cycle (August 2021-August 2023)</li>
+<li>Just an overview of the design, awaiting detailed documentation</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="sample-design-2015-2018-2017-2020---first-stage" class="slide level2">
+<h2>Sample design: 2015-2018 &amp; 2017-2020 - first stage</h2>
+<ul>
+<li>PSUs made by counties, groups of tracts within counties, or adjacent of counties</li>
+<li>States stratified into 4 groups based on health indices and split by region to form 14 major strata</li>
+<li>Major strata further divided into 4 minor strata based on demographics</li>
+<li>PSUs sampled PPS<sup>1</sup> to oversample key subgroups. Some certainty PSUs due to large MOS</li>
+<li>2015-2018: each year nationally representative. 2019-2022: each 2-year period nationally representative</li>
+<li>15 PSUs fielded in each of 2017, 2018, and 2019. 3 PSUs fielded in 2020.</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>2015-2018 was one sample and 2019-2022 was intended to be another sample, both nationally representative, but the pandemic interrupted data collection in March 2020.</li>
+<li>The first stage slightly differed in oversampling but subsequent stages were the same</li>
+<li>Subgroups included Black, non-Hispanic, Asian and low income populations</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+<aside><ol class="aside-footnotes"><li id="fn1"><p>Probability proportional to size</p></li></ol></aside></section>
+<section id="sample-design-2015-2018-2017-2020---second-stage" class="slide level2">
+<h2>Sample design: 2015-2018 &amp; 2017-2020 - second stage</h2>
+<ul>
+<li>SSUs/segments made by census blocks or groups of contiguous blocks</li>
+<li>Sampled PPS using same oversampling as first stage</li>
+<li>Sorted by density of minority populations prior to sampling to implicitly stratify</li>
+<li>24 SSUs selected per non-certainty PSU. Varying number of segments per certainty PSU</li>
+</ul>
+</section>
+<section id="sample-design-2015-2018-2017-2020---third-stage" class="slide level2">
+<h2>Sample design: 2015-2018 &amp; 2017-2020 - third stage</h2>
+<ul>
+<li>Dwelling units (DUs) are single-family homes, apartments, and noninstitutional group quarters such as dormitories or shelters</li>
+<li>DUs were listed in each segment to construct sampling frame</li>
+<li>DU sample size varied by segment with subsamples released based on response rates</li>
+</ul>
+</section>
+<section id="sample-design-2015-2018-2017-2020---fourth-stage" class="slide level2">
+<h2>Sample design: 2015-2018 &amp; 2017-2020 - fourth stage</h2>
+<ul>
+<li>Selected DUs screened for eligible people</li>
+<li>Race and Hispanic origin, sex, age category, and income collected for each eligible person</li>
+<li>People sampled based on the target domain sizes</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>Eligible people include those living in the DU as a primary residence. Must be part of the civilian, non-institutionalized population of the US. Active duty military are excluded</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="a-bit-of-r" class="title-slide slide level1 center">
+<h1>A bit of R</h1>
+
+</section>
+<section id="data-structure-weights" class="slide level2">
+<h2>Data structure &amp; weights</h2>
+<aside class="notes">
+<ul>
+<li>Spoke about the data overall and the design - let’s talk about how to use the public use data</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="loading-packages" class="slide level2">
+<h2>Loading packages</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a></a><span class="fu">library</span>(nhanesA)</span>
+<span id="cb1-3"><a></a><span class="fu">library</span>(srvyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section></section>
+<section>
+<section id="the-end" class="title-slide slide level1 center">
+<h1>The end</h1>
+
+</section>
+<section id="references" class="slide level2 smaller">
+<h2>References</h2>
+<ul>
+<li><p>NHANES history: <a href="https://archive.cdc.gov/#/details?url=https://www.cdc.gov/nchs/nhanes/history.htm">https://archive.cdc.gov/#/details?url=https://www.cdc.gov/nchs/nhanes/history.htm</a></p></li>
+<li><p>Data components:</p>
+<ul>
+<li>Exam: <a href="https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Examination">https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Examination</a></li>
+<li>Lab: <a href="https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Laboratory">https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Laboratory</a></li>
+<li>Dietary: <a href="https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Dietary">https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Dietary</a></li>
+</ul></li>
+<li><p>2021-2023 Design: <a href="https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023">https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023</a></p></li>
+</ul>
+<p>2017-2020 Design: <a href="https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf">https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf</a></p>
+
+
+</section></section>
+
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
@@ -394,9 +587,9 @@ Stephanie Zimmer, RTI International
         // The "normal" size of the presentation, aspect ratio will be preserved
         // when the presentation is scaled to fit different resolutions. Can be
         // specified using percentage units.
-        width: 1050,
+        width: 1920,
 
-        height: 700,
+        height: 1080,
 
         // Factor of the display size that should remain empty around the content
         margin: 0.1,
