@@ -98,16 +98,19 @@ execute:
 
 ## Data structure & weights
 
+- Demographics data: ID, demographics of participant, demographics of HH reference person, interview and exam **weights**, variance stratum and PSU
+- Questionnaire data (multiple files): health conditions, health behaviors, substance use, and more.
+- Dietary data (multiple files): 2 days of individual food recall, nutrient intakes for recall, dietary supplement use for 30 days. Analytic **weights** for Day 1 and Day 2
+- Examination data (multiple files): measurements obtained during the exam
+- Laboratory data (multiple files): lab test results for blood and urine specimens. Some lab data has subsample **weights** such as insulin, plasma fasting glucose, and cholesterol
 
 ::: {.notes}
 - Spoke about the data overall and the design - let's talk about how to use the public use data
 :::
 
+## Identifying the right data
 
-
-## Loading packages
-
-
+- All files are SAS transport files (.XPT) and can be read into R using the `haven` package or the `nhanesA` package
 
 ```{r}
 #| label: load-packages
@@ -116,6 +119,188 @@ library(tidyverse)
 library(nhanesA)
 library(srvyr)
 ```
+
+- The `nhanesA` package has functions to find the data files and variables (`nhanesTables()` and `nhanesTableVars()`) for each year
+- Alternatively, you can explore the site directly
+
+::: {.notes}
+- Live demo showing of "L" suffix for 2021-2023, "J" for 2017-2018
+:::
+
+## Example: 2021-2023 Demographics, Questionnaire, Exam, and Lab data
+
+```{r}
+#| label: load-data
+#| cache: true
+
+demo <- nhanes("DEMO_L") |>
+  as_tibble() |>
+  select(SEQN, RIDSTATR, RIDAGEYR, WTINT2YR, WTMEC2YR, SDMVPSU, SDMVSTRA) |>
+  mutate(DEMO = 1)
+bpq <- nhanes("BPQ_L") |> as_tibble() |> mutate(BPQ = 1)
+bpm <- nhanes("BPXO_L") |>
+  as_tibble() |>
+  select(-c(BPAOARM, BPAOCSZ, starts_with("BPXOPLS"))) |>
+  mutate(BPXO = 1)
+ldl <- nhanes("TRIGLY_L") |>
+  as_tibble() |>
+  select(SEQN, WTSAF2YR, LBDLDL) |>
+  mutate(TRIGLY = 1)
+```
+
+## Example: Merge the data
+
+```{r}
+#| label: join-data
+
+nhanes_data <- demo |>
+  full_join(bpq, by = "SEQN") |>
+  full_join(bpm, by = "SEQN") |>
+  full_join(ldl, by = "SEQN")
+
+nhanes_data |> count(DEMO, BPQ, BPXO, TRIGLY)
+```
+
+::: {.notes}
+- Everyone is on DEMO, BPQ is only age 16+, BPXO is age 8+, LDL is a subsample of age 12+ with fasting blood draw
+:::
+
+## Example: similar questions, different data, different weights
+
+1. Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high blood pressure?
+2. Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high cholesterol?
+3. Among those age 16+, what percentage of people have high blood pressure measurements? Definition: average systolic >=130 or average diastolic >=80
+4. Among those age 12+, what percentage of people have high LDL cholesterol? Definition: LDL >= 100 mg/dL
+
+::: {.notes}
+- Which data do we use for each question? Which weight?
+- Question 1: BPQ, weight = WTINT2YR
+- Question 2: BPQ, weight = WTINT2YR
+- Question 3: BPXO, weight = WTMEC2YR
+- Question 4: TRIGLY, weight = WTSAF2YR
+:::
+
+
+## Example: survey design objects
+
+::: {.panel-tabset}
+
+### Interview weight
+
+```{r}
+#| label: survey-design
+
+des_q <- nhanes_data |>
+  as_survey_design(
+    ids = SDMVPSU,
+    strata = SDMVSTRA,
+    weights = WTINT2YR,
+    nest = TRUE,
+    variables = c(RIDAGEYR, starts_with("BPQ"))
+  ) |>
+  filter(RIDAGEYR >= 16)
+
+des_q
+```
+
+### Exam weight
+
+```{r}
+#| label: survey-design-exam
+des_e <- nhanes_data |>
+  mutate(WTMEC2YR = na_if(WTMEC2YR, 0)) |>
+  as_survey_design(
+    ids = SDMVPSU,
+    strata = SDMVSTRA,
+    weights = WTMEC2YR,
+    nest = TRUE,
+    na_weights = "allow",
+    variables = c(RIDAGEYR, BPQ020, BPQ150, starts_with("BPXO"))
+  ) |>
+  filter(RIDAGEYR >= 16)
+
+des_e
+```
+
+### Fasting weight
+
+```{r}
+#| label: survey-design-fast
+des_l <- nhanes_data |>
+  mutate(WTSAF2YR = na_if(WTSAF2YR, 0)) |>
+  as_survey_design(
+    ids = SDMVPSU,
+    strata = SDMVSTRA,
+    weights = WTSAF2YR,
+    nest = TRUE,
+    na_weights = "allow",
+    variables = c(RIDAGEYR, LBDLDL)
+  ) |>
+  filter(RIDAGEYR >= 16)
+
+des_l
+```
+
+:::
+
+## Example: interview data analysis
+
+1. Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high blood pressure?
+2. Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high cholesterol?
+
+```{r}
+#| label: told-doc
+
+des_q |>
+  mutate(
+    told_high_bp = if_else(BPQ020 %in% c("Yes", "No"), BPQ020 == "Yes", NA),
+    told_high_chol = if_else(BPQ080 %in% c("Yes", "No"), BPQ080 == "Yes", NA),
+  ) |>
+  summarize(
+    across(starts_with("told"), ~survey_mean(.x, na.rm=TRUE)*100)
+  )
+```
+
+## Example: exam data analysis
+
+3. Among those age 16+, what percentage of people have high blood pressure measurements by whether they take BP medication? Definition: average systolic >=130 or average diastolic >=80
+
+```{r}
+#| label: meas-bp
+
+des_e |>
+  filter(!is.na(BPXOSY1)) |>
+  mutate(
+    meas_high_bp = when_any(BPXOSY1 >= 130, BPXODI1 >= 80, BPXOSY2 >= 130, BPXODI2 >= 80, BPXOSY3 >= 130, BPXODI3 >= 80, na_rm = TRUE),
+    BP_meds = if_else(BPQ020 == "Yes", BPQ150, "No") |> factor(levels=c("Yes", "No", "Don't know"))
+  ) |>
+  group_by(BP_meds) |>
+  cascade(
+    n = unweighted(n()),
+    meas_high_bp = survey_mean(meas_high_bp*100),
+    .fill="**Total**"
+  )
+```
+
+
+## Example: lab data analysis
+
+4. Among those age 12+, what percentage of people have high LDL cholesterol? Definition: LDL >= 100 mg/dL
+
+TODO: ADD BY ANALYSIS
+
+```{r}
+#| label: lab-ldl
+
+des_l |>
+  mutate(
+    high_ldl = LBDLDL >= 100
+  ) |>
+  summarize(
+    lab_high_ldl = survey_mean(high_ldl*100, na.rm=TRUE)
+  )
+```
+
 
 # The end
 
@@ -130,6 +315,6 @@ library(srvyr)
 
 - 2021-2023 Design: [https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023)
 
-2017-2020 Design: [https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf](https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf)
+- 2017-2020 Design: [https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf](https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf)
 
 

@@ -360,6 +360,13 @@ Stephanie Zimmer, RTI International
 </section>
 <section id="data-structure-weights" class="slide level2">
 <h2>Data structure &amp; weights</h2>
+<ul>
+<li>Demographics data: ID, demographics of participant, demographics of HH reference person, interview and exam <strong>weights</strong>, variance stratum and PSU</li>
+<li>Questionnaire data (multiple files): health conditions, health behaviors, substance use, and more.</li>
+<li>Dietary data (multiple files): 2 days of individual food recall, nutrient intakes for recall, dietary supplement use for 30 days. Analytic <strong>weights</strong> for Day 1 and Day 2</li>
+<li>Examination data (multiple files): measurements obtained during the exam</li>
+<li>Laboratory data (multiple files): lab test results for blood and urine specimens. Some lab data has subsample <strong>weights</strong> such as insulin, plasma fasting glucose, and cholesterol</li>
+</ul>
 <aside class="notes">
 <ul>
 <li>Spoke about the data overall and the design - let’s talk about how to use the public use data</li>
@@ -376,12 +383,282 @@ Stephanie Zimmer, RTI International
           display:block!important;
       }</style></aside>
 </section>
-<section id="loading-packages" class="slide level2">
-<h2>Loading packages</h2>
+<section id="identifying-the-right-data" class="slide level2">
+<h2>Identifying the right data</h2>
+<ul>
+<li>All files are SAS transport files (.XPT) and can be read into R using the <code>haven</code> package or the <code>nhanesA</code> package</li>
+</ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a></a><span class="fu">library</span>(nhanesA)</span>
 <span id="cb1-3"><a></a><span class="fu">library</span>(srvyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>The <code>nhanesA</code> package has functions to find the data files and variables (<code>nhanesTables()</code> and <code>nhanesTableVars()</code>) for each year</li>
+<li>Alternatively, you can explore the site directly</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>Live demo showing of “L” suffix for 2021-2023, “J” for 2017-2018</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="example-2021-2023-demographics-questionnaire-exam-and-lab-data" class="slide level2">
+<h2>Example: 2021-2023 Demographics, Questionnaire, Exam, and Lab data</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a>demo <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">"DEMO_L"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a></a>  <span class="fu">select</span>(SEQN, RIDSTATR, RIDAGEYR, WTINT2YR, WTMEC2YR, SDMVPSU, SDMVSTRA) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a></a>  <span class="fu">mutate</span>(<span class="at">DEMO =</span> <span class="dv">1</span>)</span>
+<span id="cb2-5"><a></a>bpq <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">"BPQ_L"</span>) <span class="sc">|&gt;</span> <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">BPQ =</span> <span class="dv">1</span>)</span>
+<span id="cb2-6"><a></a>bpm <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">"BPXO_L"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-7"><a></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-8"><a></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="fu">c</span>(BPAOARM, BPAOCSZ, <span class="fu">starts_with</span>(<span class="st">"BPXOPLS"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a></a>  <span class="fu">mutate</span>(<span class="at">BPXO =</span> <span class="dv">1</span>)</span>
+<span id="cb2-10"><a></a>ldl <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">"TRIGLY_L"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-11"><a></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-12"><a></a>  <span class="fu">select</span>(SEQN, WTSAF2YR, LBDLDL) <span class="sc">|&gt;</span></span>
+<span id="cb2-13"><a></a>  <span class="fu">mutate</span>(<span class="at">TRIGLY =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="example-merge-the-data" class="slide level2">
+<h2>Example: Merge the data</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a>nhanes_data <span class="ot">&lt;-</span> demo <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a></a>  <span class="fu">full_join</span>(bpq, <span class="at">by =</span> <span class="st">"SEQN"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a></a>  <span class="fu">full_join</span>(bpm, <span class="at">by =</span> <span class="st">"SEQN"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a></a>  <span class="fu">full_join</span>(ldl, <span class="at">by =</span> <span class="st">"SEQN"</span>)</span>
+<span id="cb3-5"><a></a></span>
+<span id="cb3-6"><a></a>nhanes_data <span class="sc">|&gt;</span> <span class="fu">count</span>(DEMO, BPQ, BPXO, TRIGLY)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 5
+   DEMO   BPQ  BPXO TRIGLY     n
+  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;int&gt;
+1     1     1     1      1  3701
+2     1     1     1     NA  2914
+3     1     1    NA     NA  1886
+4     1    NA     1      1   295
+5     1    NA     1     NA   891
+6     1    NA    NA     NA  2246</code></pre>
+</div>
+</div>
+<aside class="notes">
+<ul>
+<li>Everyone is on DEMO, BPQ is only age 16+, BPXO is age 8+, LDL is a subsample of age 12+ with fasting blood draw</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="example-similar-questions-different-data-different-weights" class="slide level2">
+<h2>Example: similar questions, different data, different weights</h2>
+<ol type="1">
+<li>Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high blood pressure?</li>
+<li>Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high cholesterol?</li>
+<li>Among those age 16+, what percentage of people have high blood pressure measurements? Definition: average systolic &gt;=130 or average diastolic &gt;=80</li>
+<li>Among those age 12+, what percentage of people have high LDL cholesterol? Definition: LDL &gt;= 100 mg/dL</li>
+</ol>
+<aside class="notes">
+<ul>
+<li>Which data do we use for each question? Which weight?</li>
+<li>Question 1: BPQ, weight = WTINT2YR</li>
+<li>Question 2: BPQ, weight = WTINT2YR</li>
+<li>Question 3: BPXO, weight = WTMEC2YR</li>
+<li>Question 4: TRIGLY, weight = WTSAF2YR</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="example-survey-design-objects" class="slide level2">
+<h2>Example: survey design objects</h2>
+<div class="panel-tabset">
+<ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">Interview weight</a></li><li><a href="#tabset-1-2">Exam weight</a></li><li><a href="#tabset-1-3">Fasting weight</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a>des_q <span class="ot">&lt;-</span> nhanes_data <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a></a>  <span class="fu">as_survey_design</span>(</span>
+<span id="cb5-3"><a></a>    <span class="at">ids =</span> SDMVPSU,</span>
+<span id="cb5-4"><a></a>    <span class="at">strata =</span> SDMVSTRA,</span>
+<span id="cb5-5"><a></a>    <span class="at">weights =</span> WTINT2YR,</span>
+<span id="cb5-6"><a></a>    <span class="at">nest =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-7"><a></a>    <span class="at">variables =</span> <span class="fu">c</span>(RIDAGEYR, <span class="fu">starts_with</span>(<span class="st">"BPQ"</span>))</span>
+<span id="cb5-8"><a></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-9"><a></a>  <span class="fu">filter</span>(RIDAGEYR <span class="sc">&gt;=</span> <span class="dv">16</span>)</span>
+<span id="cb5-10"><a></a></span>
+<span id="cb5-11"><a></a>des_q</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Stratified 1 - level Cluster Sampling design (with replacement)
+With (30) clusters.
+Called via srvyr
+Sampling variables:
+  - ids: SDMVPSU 
+  - strata: SDMVSTRA 
+  - weights: WTINT2YR 
+Data variables: 
+  - RIDAGEYR (dbl), BPQ020 (fct), BPQ030 (fct), BPQ150 (fct), BPQ080 (fct),
+    BPQ101D (fct), BPQ (dbl)</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a>des_e <span class="ot">&lt;-</span> nhanes_data <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a></a>  <span class="fu">mutate</span>(<span class="at">WTMEC2YR =</span> <span class="fu">na_if</span>(WTMEC2YR, <span class="dv">0</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a></a>  <span class="fu">as_survey_design</span>(</span>
+<span id="cb7-4"><a></a>    <span class="at">ids =</span> SDMVPSU,</span>
+<span id="cb7-5"><a></a>    <span class="at">strata =</span> SDMVSTRA,</span>
+<span id="cb7-6"><a></a>    <span class="at">weights =</span> WTMEC2YR,</span>
+<span id="cb7-7"><a></a>    <span class="at">nest =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb7-8"><a></a>    <span class="at">na_weights =</span> <span class="st">"allow"</span>,</span>
+<span id="cb7-9"><a></a>    <span class="at">variables =</span> <span class="fu">c</span>(RIDAGEYR, BPQ020, BPQ150, <span class="fu">starts_with</span>(<span class="st">"BPXO"</span>))</span>
+<span id="cb7-10"><a></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-11"><a></a>  <span class="fu">filter</span>(RIDAGEYR <span class="sc">&gt;=</span> <span class="dv">16</span>)</span>
+<span id="cb7-12"><a></a></span>
+<span id="cb7-13"><a></a>des_e</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Stratified 1 - level Cluster Sampling design (with replacement)
+With (30) clusters.
+Called via srvyr
+Sampling variables:
+  - ids: SDMVPSU 
+  - strata: SDMVSTRA 
+  - weights: WTMEC2YR 
+Data variables: 
+  - RIDAGEYR (dbl), BPQ020 (fct), BPQ150 (fct), BPXOSY1 (dbl), BPXODI1 (dbl),
+    BPXOSY2 (dbl), BPXODI2 (dbl), BPXOSY3 (dbl), BPXODI3 (dbl), BPXO (dbl)</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-1-3">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a>des_l <span class="ot">&lt;-</span> nhanes_data <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a></a>  <span class="fu">mutate</span>(<span class="at">WTSAF2YR =</span> <span class="fu">na_if</span>(WTSAF2YR, <span class="dv">0</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a></a>  <span class="fu">as_survey_design</span>(</span>
+<span id="cb9-4"><a></a>    <span class="at">ids =</span> SDMVPSU,</span>
+<span id="cb9-5"><a></a>    <span class="at">strata =</span> SDMVSTRA,</span>
+<span id="cb9-6"><a></a>    <span class="at">weights =</span> WTSAF2YR,</span>
+<span id="cb9-7"><a></a>    <span class="at">nest =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb9-8"><a></a>    <span class="at">na_weights =</span> <span class="st">"allow"</span>,</span>
+<span id="cb9-9"><a></a>    <span class="at">variables =</span> <span class="fu">c</span>(RIDAGEYR, LBDLDL)</span>
+<span id="cb9-10"><a></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb9-11"><a></a>  <span class="fu">filter</span>(RIDAGEYR <span class="sc">&gt;=</span> <span class="dv">16</span>)</span>
+<span id="cb9-12"><a></a></span>
+<span id="cb9-13"><a></a>des_l</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Stratified 1 - level Cluster Sampling design (with replacement)
+With (30) clusters.
+Called via srvyr
+Sampling variables:
+  - ids: SDMVPSU 
+  - strata: SDMVSTRA 
+  - weights: WTSAF2YR 
+Data variables: 
+  - RIDAGEYR (dbl), LBDLDL (dbl)</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="example-interview-data-analysis" class="slide level2">
+<h2>Example: interview data analysis</h2>
+<ol type="1">
+<li>Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high blood pressure?</li>
+<li>Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high cholesterol?</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a>des_q <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a></a>  <span class="fu">mutate</span>(</span>
+<span id="cb11-3"><a></a>    <span class="at">told_high_bp =</span> <span class="fu">if_else</span>(BPQ020 <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Yes"</span>, <span class="st">"No"</span>), BPQ020 <span class="sc">==</span> <span class="st">"Yes"</span>, <span class="cn">NA</span>),</span>
+<span id="cb11-4"><a></a>    <span class="at">told_high_chol =</span> <span class="fu">if_else</span>(BPQ080 <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Yes"</span>, <span class="st">"No"</span>), BPQ080 <span class="sc">==</span> <span class="st">"Yes"</span>, <span class="cn">NA</span>),</span>
+<span id="cb11-5"><a></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb11-6"><a></a>  <span class="fu">summarize</span>(</span>
+<span id="cb11-7"><a></a>    <span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"told"</span>), <span class="sc">~</span><span class="fu">survey_mean</span>(.x, <span class="at">na.rm=</span><span class="cn">TRUE</span>)<span class="sc">*</span><span class="dv">100</span>)</span>
+<span id="cb11-8"><a></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  told_high_bp told_high_bp_se told_high_chol told_high_chol_se
+         &lt;dbl&gt;           &lt;dbl&gt;          &lt;dbl&gt;             &lt;dbl&gt;
+1         29.6           0.813           32.7             0.812</code></pre>
+</div>
+</div>
+</section>
+<section id="example-exam-data-analysis" class="slide level2">
+<h2>Example: exam data analysis</h2>
+<ol start="3" type="1">
+<li>Among those age 16+, what percentage of people have high blood pressure measurements by whether they take BP medication? Definition: average systolic &gt;=130 or average diastolic &gt;=80</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a>des_e <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(BPXOSY1)) <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a></a>  <span class="fu">mutate</span>(</span>
+<span id="cb13-4"><a></a>    <span class="at">meas_high_bp =</span> <span class="fu">when_any</span>(BPXOSY1 <span class="sc">&gt;=</span> <span class="dv">130</span>, BPXODI1 <span class="sc">&gt;=</span> <span class="dv">80</span>, BPXOSY2 <span class="sc">&gt;=</span> <span class="dv">130</span>, BPXODI2 <span class="sc">&gt;=</span> <span class="dv">80</span>, BPXOSY3 <span class="sc">&gt;=</span> <span class="dv">130</span>, BPXODI3 <span class="sc">&gt;=</span> <span class="dv">80</span>, <span class="at">na_rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb13-5"><a></a>    <span class="at">BP_meds =</span> <span class="fu">if_else</span>(BPQ020 <span class="sc">==</span> <span class="st">"Yes"</span>, BPQ150, <span class="st">"No"</span>) <span class="sc">|&gt;</span> <span class="fu">factor</span>(<span class="at">levels=</span><span class="fu">c</span>(<span class="st">"Yes"</span>, <span class="st">"No"</span>, <span class="st">"Don't know"</span>))</span>
+<span id="cb13-6"><a></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb13-7"><a></a>  <span class="fu">group_by</span>(BP_meds) <span class="sc">|&gt;</span></span>
+<span id="cb13-8"><a></a>  <span class="fu">cascade</span>(</span>
+<span id="cb13-9"><a></a>    <span class="at">n =</span> <span class="fu">unweighted</span>(<span class="fu">n</span>()),</span>
+<span id="cb13-10"><a></a>    <span class="at">meas_high_bp =</span> <span class="fu">survey_mean</span>(meas_high_bp<span class="sc">*</span><span class="dv">100</span>),</span>
+<span id="cb13-11"><a></a>    <span class="at">.fill=</span><span class="st">"**Total**"</span></span>
+<span id="cb13-12"><a></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  BP_meds        n meas_high_bp meas_high_bp_se
+  &lt;fct&gt;      &lt;int&gt;        &lt;dbl&gt;           &lt;dbl&gt;
+1 Yes         1857         67.7            1.46
+2 No          4531         39.6            1.07
+3 Don't know     3         28.9           25.2 
+4 **Total**   6391         46.2            1.01</code></pre>
+</div>
+</div>
+</section>
+<section id="example-lab-data-analysis" class="slide level2">
+<h2>Example: lab data analysis</h2>
+<ol start="4" type="1">
+<li>Among those age 12+, what percentage of people have high LDL cholesterol? Definition: LDL &gt;= 100 mg/dL</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a>des_l <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a></a>  <span class="fu">mutate</span>(</span>
+<span id="cb15-3"><a></a>    <span class="at">high_ldl =</span> LBDLDL <span class="sc">&gt;=</span> <span class="dv">100</span></span>
+<span id="cb15-4"><a></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb15-5"><a></a>  <span class="fu">summarize</span>(</span>
+<span id="cb15-6"><a></a>    <span class="at">lab_high_ldl =</span> <span class="fu">survey_mean</span>(high_ldl<span class="sc">*</span><span class="dv">100</span>, <span class="at">na.rm=</span><span class="cn">TRUE</span>)</span>
+<span id="cb15-7"><a></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  lab_high_ldl lab_high_ldl_se
+         &lt;dbl&gt;           &lt;dbl&gt;
+1         57.7            1.06</code></pre>
+</div>
 </div>
 </section></section>
 <section>
@@ -400,8 +677,8 @@ Stephanie Zimmer, RTI International
 <li>Dietary: <a href="https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Dietary">https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Dietary</a></li>
 </ul></li>
 <li><p>2021-2023 Design: <a href="https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023">https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023</a></p></li>
+<li><p>2017-2020 Design: <a href="https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf">https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf</a></p></li>
 </ul>
-<p>2017-2020 Design: <a href="https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf">https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf</a></p>
 
 
 </section></section>

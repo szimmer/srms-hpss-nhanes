@@ -14,67 +14,11 @@
     "text": "NHANES data - like non-other\n\nExam modules change over time but much in common across cycles including audiometry, blood pressure, body measures, oral health, and vision\nLab data include blood and urine tests for a variety of biomarkers, including cholesterol, glucose, lead, and more\nDietary data include 24-hour dietary recall and data about supplement use\n\n\n\nOnly national survey with physical examination, laboratory data, and dietary recall data\nPlus demographic and questionnaire data on a variety of topics, including health conditions, health behaviors, and more"
   },
   {
-    "objectID": "slides.html#loading-packages",
-    "href": "slides.html#loading-packages",
-    "title": "NHANES: Design, data, and analysis",
-    "section": "Loading packages",
-    "text": "Loading packages\n\nlibrary(tidyverse)\nlibrary(nhanesA)\nlibrary(srvyr)"
-  },
-  {
-    "objectID": "slides.html#continuous-nhanes-design-august-2021-august-2023",
-    "href": "slides.html#continuous-nhanes-design-august-2021-august-2023",
-    "title": "NHANES: Design, data, and analysis",
-    "section": "Continuous NHANES design: August 2021-August 2023",
-    "text": "Continuous NHANES design: August 2021-August 2023\n\n30 primary sampling units (PSUs) made up of counties\nDwelling units (DUs) sampled with PSUs\nAll people age 0-19 and 60+ years and older selected. Selected 1 or 2 people 20-59 years\nNote: this design differs from other cycles to reduce contacts due to COVID-19 pandemic\n\n\n\n\nTalking about most recent finished cycle (August 2021-August 2023)\n\n\n\nhttps://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023"
-  },
-  {
-    "objectID": "slides.html#continuous-nhanes-design-2017---march-2020",
-    "href": "slides.html#continuous-nhanes-design-2017---march-2020",
-    "title": "NHANES: Design, data, and analysis",
-    "section": "Continuous NHANES design: 2017 - March 2020",
-    "text": "Continuous NHANES design: 2017 - March 2020\n\n\nhttps://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf"
-  },
-  {
     "objectID": "slides.html#sample-design-august-2021-august-2023",
     "href": "slides.html#sample-design-august-2021-august-2023",
     "title": "NHANES: Design, data, and analysis",
     "section": "Sample design: August 2021-August 2023",
     "text": "Sample design: August 2021-August 2023\n\n30 primary sampling units (PSUs) made up of counties\nDwelling units (DUs) sampled with PSUs\nAll people age 0-19 and 60+ years and older selected. Selected 1 or 2 people 20-59 years\nNote: this design differs from other cycles to reduce contacts due to COVID-19 pandemic\n\n\n\nTalking about most recent finished cycle (August 2021-August 2023)\nJust an overview of the design, awaiting detailed documentation"
-  },
-  {
-    "objectID": "slides.html#design-2015-2018-2017-2020---first-stage",
-    "href": "slides.html#design-2015-2018-2017-2020---first-stage",
-    "title": "NHANES: Design, data, and analysis",
-    "section": "Design: 2015-2018 & 2017-2020 - first stage",
-    "text": "Design: 2015-2018 & 2017-2020 - first stage\n\nStates stratified into 4 groups based on health indices and split by region to form 14 major strata\nMajor strata further divided into 4 minor strata based on demographics\nPSUs sampled PPS1 to oversample key subgroups\n2015-2018: each year nationally representative. 2019-2022: each 2-year period nationally representative\n15 PSUs fielded in each of 2017, 2018, and 2019. 3 PSUs fielded in 2020.\n\n\n\n2015-2018 was one sample and 2019-2022 was intended to be another sample, both nationally representative, but the pandemic interrupted data collection in March 2020.\nThe first stage slightly differed in oversampling but subsequent stages were the same\nSubgroups included Black, non-Hispanic, Asian and low income populations\n\n\nProbability proportional to size"
-  },
-  {
-    "objectID": "slides.html#design-2015-2018-2017-2020---second-stage",
-    "href": "slides.html#design-2015-2018-2017-2020---second-stage",
-    "title": "NHANES: Design, data, and analysis",
-    "section": "Design: 2015-2018 & 2017-2020 - second stage",
-    "text": "Design: 2015-2018 & 2017-2020 - second stage"
-  },
-  {
-    "objectID": "slides.html#footnotes",
-    "href": "slides.html#footnotes",
-    "title": "NHANES: Design, data, and analysis",
-    "section": "Footnotes",
-    "text": "Footnotes\n\n\nhttps://archive.cdc.gov/#/details?url=https://www.cdc.gov/nchs/nhanes/history.htm\nProbability proportional to size"
-  },
-  {
-    "objectID": "slides.html#the-end",
-    "href": "slides.html#the-end",
-    "title": "NHANES: Design, data, and analysis",
-    "section": "The end",
-    "text": "The end"
-  },
-  {
-    "objectID": "slides.html#references",
-    "href": "slides.html#references",
-    "title": "NHANES: Design, data, and analysis",
-    "section": "References",
-    "text": "References\n\nNHANES history: https://archive.cdc.gov/#/details?url=https://www.cdc.gov/nchs/nhanes/history.htm\nData components:\n\nExam: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Examination\nLab: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Laboratory\nDietary: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Dietary\n\n2021-2023 Design: https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023\n\n2017-2020 Design: https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf"
   },
   {
     "objectID": "slides.html#sample-design-2015-2018-2017-2020---first-stage",
@@ -109,6 +53,76 @@
     "href": "slides.html#data-structure-weights",
     "title": "NHANES: Design, data, and analysis",
     "section": "Data structure & weights",
-    "text": "Data structure & weights\n\n\nSpoke about the data overall and the design - let’s talk about how to use the public use data"
+    "text": "Data structure & weights\n\nDemographics data: ID, demographics of participant, demographics of HH reference person, interview and exam weights, variance stratum and PSU\nQuestionnaire data (multiple files): health conditions, health behaviors, substance use, and more.\nDietary data (multiple files): 2 days of individual food recall, nutrient intakes for recall, dietary supplement use for 30 days. Analytic weights for Day 1 and Day 2\nExamination data (multiple files): measurements obtained during the exam\nLaboratory data (multiple files): lab test results for blood and urine specimens. Some lab data has subsample weights such as insulin, plasma fasting glucose, and cholesterol\n\n\n\nSpoke about the data overall and the design - let’s talk about how to use the public use data"
+  },
+  {
+    "objectID": "slides.html#identifying-the-right-data",
+    "href": "slides.html#identifying-the-right-data",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Identifying the right data",
+    "text": "Identifying the right data\n\nAll files are SAS transport files (.XPT) and can be read into R using the haven package or the nhanesA package\n\n\nlibrary(tidyverse)\nlibrary(nhanesA)\nlibrary(srvyr)\n\n\nThe nhanesA package has functions to find the data files and variables (nhanesTables() and nhanesTableVars()) for each year\nAlternatively, you can explore the site directly\n\n\n\nLive demo showing of “L” suffix for 2021-2023, “J” for 2017-2018"
+  },
+  {
+    "objectID": "slides.html#example-2021-2023-demographics-questionnaire-exam-and-lab-data",
+    "href": "slides.html#example-2021-2023-demographics-questionnaire-exam-and-lab-data",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Example: 2021-2023 Demographics, Questionnaire, Exam, and Lab data",
+    "text": "Example: 2021-2023 Demographics, Questionnaire, Exam, and Lab data\n\ndemo &lt;- nhanes(\"DEMO_L\") |&gt;\n  as_tibble() |&gt;\n  select(SEQN, RIDSTATR, RIDAGEYR, WTINT2YR, WTMEC2YR, SDMVPSU, SDMVSTRA) |&gt;\n  mutate(DEMO = 1)\nbpq &lt;- nhanes(\"BPQ_L\") |&gt; as_tibble() |&gt; mutate(BPQ = 1)\nbpm &lt;- nhanes(\"BPXO_L\") |&gt;\n  as_tibble() |&gt;\n  select(-c(BPAOARM, BPAOCSZ, starts_with(\"BPXOPLS\"))) |&gt;\n  mutate(BPXO = 1)\nldl &lt;- nhanes(\"TRIGLY_L\") |&gt;\n  as_tibble() |&gt;\n  select(SEQN, WTSAF2YR, LBDLDL) |&gt;\n  mutate(TRIGLY = 1)"
+  },
+  {
+    "objectID": "slides.html#example-merge-the-data",
+    "href": "slides.html#example-merge-the-data",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Example: Merge the data",
+    "text": "Example: Merge the data\n\nnhanes_data &lt;- demo |&gt;\n  full_join(bpq, by = \"SEQN\") |&gt;\n  full_join(bpm, by = \"SEQN\") |&gt;\n  full_join(ldl, by = \"SEQN\")\n\nnhanes_data |&gt; count(DEMO, BPQ, BPXO, TRIGLY)\n\n# A tibble: 6 × 5\n   DEMO   BPQ  BPXO TRIGLY     n\n  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;int&gt;\n1     1     1     1      1  3701\n2     1     1     1     NA  2914\n3     1     1    NA     NA  1886\n4     1    NA     1      1   295\n5     1    NA     1     NA   891\n6     1    NA    NA     NA  2246\n\n\n\n\nEveryone is on DEMO, BPQ is only age 16+, BPXO is age 8+, LDL is a subsample of age 12+ with fasting blood draw"
+  },
+  {
+    "objectID": "slides.html#example-similar-questions-different-data-different-weights",
+    "href": "slides.html#example-similar-questions-different-data-different-weights",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Example: similar questions, different data, different weights",
+    "text": "Example: similar questions, different data, different weights\n\nAmong those age 16+, what is the percentage of people who have ever been told by a doctor that they have high blood pressure?\nAmong those age 16+, what is the percentage of people who have ever been told by a doctor that they have high cholesterol?\nAmong those age 16+, what percentage of people have high blood pressure measurements? Definition: average systolic &gt;=130 or average diastolic &gt;=80\nAmong those age 12+, what percentage of people have high LDL cholesterol? Definition: LDL &gt;= 100 mg/dL\n\n\n\nWhich data do we use for each question? Which weight?\nQuestion 1: BPQ, weight = WTINT2YR\nQuestion 2: BPQ, weight = WTINT2YR\nQuestion 3: BPXO, weight = WTMEC2YR\nQuestion 4: TRIGLY, weight = WTSAF2YR"
+  },
+  {
+    "objectID": "slides.html#example-survey-design-objects",
+    "href": "slides.html#example-survey-design-objects",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Example: survey design objects",
+    "text": "Example: survey design objects\n\nInterview weightExam weightFasting weight\n\n\n\ndes_q &lt;- nhanes_data |&gt;\n  as_survey_design(\n    ids = SDMVPSU,\n    strata = SDMVSTRA,\n    weights = WTINT2YR,\n    nest = TRUE,\n    variables = c(RIDAGEYR, starts_with(\"BPQ\"))\n  ) |&gt;\n  filter(RIDAGEYR &gt;= 16)\n\ndes_q\n\nStratified 1 - level Cluster Sampling design (with replacement)\nWith (30) clusters.\nCalled via srvyr\nSampling variables:\n  - ids: SDMVPSU \n  - strata: SDMVSTRA \n  - weights: WTINT2YR \nData variables: \n  - RIDAGEYR (dbl), BPQ020 (fct), BPQ030 (fct), BPQ150 (fct), BPQ080 (fct),\n    BPQ101D (fct), BPQ (dbl)\n\n\n\n\n\ndes_e &lt;- nhanes_data |&gt;\n  mutate(WTMEC2YR = na_if(WTMEC2YR, 0)) |&gt;\n  as_survey_design(\n    ids = SDMVPSU,\n    strata = SDMVSTRA,\n    weights = WTMEC2YR,\n    nest = TRUE,\n    na_weights = \"allow\",\n    variables = c(RIDAGEYR, BPQ020, BPQ150, starts_with(\"BPXO\"))\n  ) |&gt;\n  filter(RIDAGEYR &gt;= 16)\n\ndes_e\n\nStratified 1 - level Cluster Sampling design (with replacement)\nWith (30) clusters.\nCalled via srvyr\nSampling variables:\n  - ids: SDMVPSU \n  - strata: SDMVSTRA \n  - weights: WTMEC2YR \nData variables: \n  - RIDAGEYR (dbl), BPQ020 (fct), BPQ150 (fct), BPXOSY1 (dbl), BPXODI1 (dbl),\n    BPXOSY2 (dbl), BPXODI2 (dbl), BPXOSY3 (dbl), BPXODI3 (dbl), BPXO (dbl)\n\n\n\n\n\ndes_l &lt;- nhanes_data |&gt;\n  mutate(WTSAF2YR = na_if(WTSAF2YR, 0)) |&gt;\n  as_survey_design(\n    ids = SDMVPSU,\n    strata = SDMVSTRA,\n    weights = WTSAF2YR,\n    nest = TRUE,\n    na_weights = \"allow\",\n    variables = c(RIDAGEYR, LBDLDL)\n  ) |&gt;\n  filter(RIDAGEYR &gt;= 16)\n\ndes_l\n\nStratified 1 - level Cluster Sampling design (with replacement)\nWith (30) clusters.\nCalled via srvyr\nSampling variables:\n  - ids: SDMVPSU \n  - strata: SDMVSTRA \n  - weights: WTSAF2YR \nData variables: \n  - RIDAGEYR (dbl), LBDLDL (dbl)"
+  },
+  {
+    "objectID": "slides.html#example-interview-data-analysis",
+    "href": "slides.html#example-interview-data-analysis",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Example: interview data analysis",
+    "text": "Example: interview data analysis\n\nAmong those age 16+, what is the percentage of people who have ever been told by a doctor that they have high blood pressure?\nAmong those age 16+, what is the percentage of people who have ever been told by a doctor that they have high cholesterol?\n\n\ndes_q |&gt;\n  mutate(\n    told_high_bp = if_else(BPQ020 %in% c(\"Yes\", \"No\"), BPQ020 == \"Yes\", NA),\n    told_high_chol = if_else(BPQ080 %in% c(\"Yes\", \"No\"), BPQ080 == \"Yes\", NA),\n  ) |&gt;\n  summarize(\n    across(starts_with(\"told\"), ~survey_mean(.x, na.rm=TRUE)*100)\n  )\n\n# A tibble: 1 × 4\n  told_high_bp told_high_bp_se told_high_chol told_high_chol_se\n         &lt;dbl&gt;           &lt;dbl&gt;          &lt;dbl&gt;             &lt;dbl&gt;\n1         29.6           0.813           32.7             0.812"
+  },
+  {
+    "objectID": "slides.html#example-exam-data-analysis",
+    "href": "slides.html#example-exam-data-analysis",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Example: exam data analysis",
+    "text": "Example: exam data analysis\n\nAmong those age 16+, what percentage of people have high blood pressure measurements by whether they take BP medication? Definition: average systolic &gt;=130 or average diastolic &gt;=80\n\n\ndes_e |&gt;\n  filter(!is.na(BPXOSY1)) |&gt;\n  mutate(\n    meas_high_bp = when_any(BPXOSY1 &gt;= 130, BPXODI1 &gt;= 80, BPXOSY2 &gt;= 130, BPXODI2 &gt;= 80, BPXOSY3 &gt;= 130, BPXODI3 &gt;= 80, na_rm = TRUE),\n    BP_meds = if_else(BPQ020 == \"Yes\", BPQ150, \"No\") |&gt; factor(levels=c(\"Yes\", \"No\", \"Don't know\"))\n  ) |&gt;\n  group_by(BP_meds) |&gt;\n  cascade(\n    n = unweighted(n()),\n    meas_high_bp = survey_mean(meas_high_bp*100),\n    .fill=\"**Total**\"\n  )\n\n# A tibble: 4 × 4\n  BP_meds        n meas_high_bp meas_high_bp_se\n  &lt;fct&gt;      &lt;int&gt;        &lt;dbl&gt;           &lt;dbl&gt;\n1 Yes         1857         67.7            1.46\n2 No          4531         39.6            1.07\n3 Don't know     3         28.9           25.2 \n4 **Total**   6391         46.2            1.01"
+  },
+  {
+    "objectID": "slides.html#example-lab-data-analysis",
+    "href": "slides.html#example-lab-data-analysis",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Example: lab data analysis",
+    "text": "Example: lab data analysis\n\nAmong those age 12+, what percentage of people have high LDL cholesterol? Definition: LDL &gt;= 100 mg/dL\n\n\ndes_l |&gt;\n  mutate(\n    high_ldl = LBDLDL &gt;= 100\n  ) |&gt;\n  summarize(\n    lab_high_ldl = survey_mean(high_ldl*100, na.rm=TRUE)\n  )\n\n# A tibble: 1 × 2\n  lab_high_ldl lab_high_ldl_se\n         &lt;dbl&gt;           &lt;dbl&gt;\n1         57.7            1.06"
+  },
+  {
+    "objectID": "slides.html#references",
+    "href": "slides.html#references",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "References",
+    "text": "References\n\nNHANES history: https://archive.cdc.gov/#/details?url=https://www.cdc.gov/nchs/nhanes/history.htm\nData components:\n\nExam: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Examination\nLab: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Laboratory\nDietary: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Dietary\n\n2021-2023 Design: https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023\n2017-2020 Design: https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "INTERSECTIONS - NHANES - Perspectives of Survey Methodology and Health Policy",
+    "section": "",
+    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
   }
 ]
