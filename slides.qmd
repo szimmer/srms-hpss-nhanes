@@ -1,6 +1,7 @@
 ---
 title: "NHANES: Design, data, and analysis"
-author: "Stephanie Zimmer, RTI International"
+author: "Stephanie Zimmer"
+institute: "RTI International"
 format: 
     revealjs:
         theme: dracula
@@ -8,7 +9,9 @@ format:
         height: 1080
         margin: 0.1
         df-print: paged
-slide-number: true
+        slide-number: true
+        footer: "[szimmer.github.io/srms-hpss-nhanes/slides.html](https://szimmer.github.io/srms-hpss-nhanes/slides.html)"
+        preview-links: auto
 execute: 
   echo: true
   include: true
@@ -301,6 +304,10 @@ des_q |>
   )
 ```
 
+::: aside
+Codebook for blood pressure & cholesterol interview data: [https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPQ_L.htm](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPQ_L.htm)
+:::
+
 ## Example: Exam data analysis
 
 3. Among those age 16+, what percentage of people have high blood pressure measurements by whether they take BP medication? Definition: average systolic >=130 or average diastolic >=80
@@ -326,6 +333,11 @@ des_e |>
   mutate(n_eff = pmin(n, n / meas_high_bp_deff))
 ```
 
+::: aside
+Codebook for blood pressure exam data: [https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPXO_L.htm](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPXO_L.htm)
+:::
+
+
 ## Example: Lab data analysis
 
 4. Among those age 16+, what percentage of people have high LDL cholesterol by whether they take medication? Definition: LDL >= 100 mg/dL
@@ -346,6 +358,9 @@ des_l |>
   )
 ```
 
+::: aside
+Codebook for LDL & triglyceride lab data: [https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TRIGLY_L.htm](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TRIGLY_L.htm)
+:::
 
 # The end
 
@@ -362,4 +377,4 @@ des_l |>
 
 - 2017-2020 Design: [https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf](https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf)
 
-
+- Tutorials for analysis: [https://wwwn.cdc.gov/nchs/nhanes/tutorials/default.aspx](https://wwwn.cdc.gov/nchs/nhanes/tutorials/default.aspx)

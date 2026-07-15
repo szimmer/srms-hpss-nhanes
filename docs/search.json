@@ -95,28 +95,28 @@
     "href": "slides.html#example-interview-data-analysis",
     "title": "NHANES: Design, data, and analysis",
     "section": "Example: Interview data analysis",
-    "text": "Example: Interview data analysis\n\nAmong those age 16+, what is the percentage of people who have ever been told by a doctor that they have high blood pressure?\nAmong those age 16+, what is the percentage of people who have ever been told by a doctor that they have high cholesterol?\n\n\ndes_q |&gt;\n  mutate(\n    told_high_bp = if_else(BPQ020 %in% c(\"Yes\", \"No\"), BPQ020 == \"Yes\", NA),\n    told_high_chol = if_else(BPQ080 %in% c(\"Yes\", \"No\"), BPQ080 == \"Yes\", NA),\n  ) |&gt;\n  summarize(\n    across(\n      starts_with(\"told\"),\n      ~ survey_prop_ci_nchs(.x, na.rm = TRUE) * 100\n    )\n  )"
+    "text": "Example: Interview data analysis\n\nAmong those age 16+, what is the percentage of people who have ever been told by a doctor that they have high blood pressure?\nAmong those age 16+, what is the percentage of people who have ever been told by a doctor that they have high cholesterol?\n\n\ndes_q |&gt;\n  mutate(\n    told_high_bp = if_else(BPQ020 %in% c(\"Yes\", \"No\"), BPQ020 == \"Yes\", NA),\n    told_high_chol = if_else(BPQ080 %in% c(\"Yes\", \"No\"), BPQ080 == \"Yes\", NA),\n  ) |&gt;\n  summarize(\n    across(\n      starts_with(\"told\"),\n      ~ survey_prop_ci_nchs(.x, na.rm = TRUE) * 100\n    )\n  )\n\n\n  \n\n\n\n\n\nCodebook for blood pressure & cholesterol interview data: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPQ_L.htm"
   },
   {
     "objectID": "slides.html#example-exam-data-analysis",
     "href": "slides.html#example-exam-data-analysis",
     "title": "NHANES: Design, data, and analysis",
     "section": "Example: Exam data analysis",
-    "text": "Example: Exam data analysis\n\nAmong those age 16+, what percentage of people have high blood pressure measurements by whether they take BP medication? Definition: average systolic &gt;=130 or average diastolic &gt;=80\n\n\ndes_e |&gt;\n  mutate(\n    mean_sys = rowMeans(pick(starts_with(\"BPXOSY\")), na.rm = TRUE),\n    mean_dia = rowMeans(pick(starts_with(\"BPXODI\")), na.rm = TRUE),\n    meas_high_bp = mean_sys &gt;= 130 | mean_dia &gt;= 80,\n    BP_meds = if_else(BPQ020 == \"Yes\", BPQ150, \"No\") |&gt;\n      factor(levels = c(\"Yes\", \"No\", \"Don't know\"))\n  ) |&gt;\n  group_by(BP_meds) |&gt;\n  filter(!is.na(meas_high_bp)) |&gt;\n  cascade(\n    n = unweighted(sum(!is.na(meas_high_bp))),\n    meas_high_bp = survey_mean(meas_high_bp * 100, na.rm = TRUE, deff = TRUE),\n    .fill = \"**Total**\"\n  ) |&gt;\n  mutate(n_eff = pmin(n, n / meas_high_bp_deff))"
+    "text": "Example: Exam data analysis\n\nAmong those age 16+, what percentage of people have high blood pressure measurements by whether they take BP medication? Definition: average systolic &gt;=130 or average diastolic &gt;=80\n\n\ndes_e |&gt;\n  mutate(\n    mean_sys = rowMeans(pick(starts_with(\"BPXOSY\")), na.rm = TRUE),\n    mean_dia = rowMeans(pick(starts_with(\"BPXODI\")), na.rm = TRUE),\n    meas_high_bp = mean_sys &gt;= 130 | mean_dia &gt;= 80,\n    BP_meds = if_else(BPQ020 == \"Yes\", BPQ150, \"No\") |&gt;\n      factor(levels = c(\"Yes\", \"No\", \"Don't know\"))\n  ) |&gt;\n  group_by(BP_meds) |&gt;\n  filter(!is.na(meas_high_bp)) |&gt;\n  cascade(\n    n = unweighted(sum(!is.na(meas_high_bp))),\n    meas_high_bp = survey_mean(meas_high_bp * 100, na.rm = TRUE, deff = TRUE),\n    .fill = \"**Total**\"\n  ) |&gt;\n  mutate(n_eff = pmin(n, n / meas_high_bp_deff))\n\n\n  \n\n\n\n\n\nCodebook for blood pressure exam data: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPXO_L.htm"
   },
   {
     "objectID": "slides.html#example-lab-data-analysis",
     "href": "slides.html#example-lab-data-analysis",
     "title": "NHANES: Design, data, and analysis",
     "section": "Example: Lab data analysis",
-    "text": "Example: Lab data analysis\n\nAmong those age 16+, what percentage of people have high LDL cholesterol by whether they take medication? Definition: LDL &gt;= 100 mg/dL\n\n\ndes_l |&gt;\n  mutate(\n    high_ldl = LBDLDL &gt;= 100\n  ) |&gt;\n  filter(!is.na(high_ldl)) |&gt;\n  group_by(BPQ101D) |&gt;\n  cascade(\n    n = unweighted(sum(!is.na(high_ldl))),\n    lab_high_ldl = survey_mean(high_ldl * 100, na.rm = TRUE, deff = TRUE),\n    .fill = \"**Total**\"\n  )"
+    "text": "Example: Lab data analysis\n\nAmong those age 16+, what percentage of people have high LDL cholesterol by whether they take medication? Definition: LDL &gt;= 100 mg/dL\n\n\ndes_l |&gt;\n  mutate(\n    high_ldl = LBDLDL &gt;= 100\n  ) |&gt;\n  filter(!is.na(high_ldl)) |&gt;\n  group_by(BPQ101D) |&gt;\n  cascade(\n    n = unweighted(sum(!is.na(high_ldl))),\n    lab_high_ldl = survey_mean(high_ldl * 100, na.rm = TRUE, deff = TRUE),\n    .fill = \"**Total**\"\n  )\n\n\n  \n\n\n\n\n\nCodebook for LDL & triglyceride lab data: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TRIGLY_L.htm"
   },
   {
     "objectID": "slides.html#references",
     "href": "slides.html#references",
     "title": "NHANES: Design, data, and analysis",
     "section": "References",
-    "text": "References\n\nNHANES history: https://archive.cdc.gov/#/details?url=https://www.cdc.gov/nchs/nhanes/history.htm\nData components:\n\nExam: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Examination\nLab: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Laboratory\nDietary: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Dietary\n\n2021-2023 Design: https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023\n2017-2020 Design: https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf"
+    "text": "References\n\nNHANES history: https://archive.cdc.gov/#/details?url=https://www.cdc.gov/nchs/nhanes/history.htm\nData components:\n\nExam: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Examination\nLab: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Laboratory\nDietary: https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Dietary\n\n2021-2023 Design: https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023\n2017-2020 Design: https://www.cdc.gov/nchs/data/series/sr_02/sr02-190.pdf\nTutorials for analysis: https://wwwn.cdc.gov/nchs/nhanes/tutorials/default.aspx"
   },
   {
     "objectID": "index.html",
