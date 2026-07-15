@@ -187,6 +187,10 @@
       margin-right: 0; 
     }
   </style>
+  <link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+  <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
 </head>
 <body class="quarto-dark">
   <div class="reveal">
@@ -354,8 +358,8 @@ Stephanie Zimmer, RTI International
       }</style></aside>
 </section></section>
 <section>
-<section id="a-bit-of-r" class="title-slide slide level1 center">
-<h1>A bit of R</h1>
+<section id="data-analysis" class="title-slide slide level1 center">
+<h1>Data &amp; Analysis</h1>
 
 </section>
 <section id="data-structure-weights" class="slide level2">
@@ -418,17 +422,20 @@ Stephanie Zimmer, RTI International
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a>demo <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">"DEMO_L"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb2-2"><a></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a></a>  <span class="fu">select</span>(SEQN, RIDSTATR, RIDAGEYR, WTINT2YR, WTMEC2YR, SDMVPSU, SDMVSTRA) <span class="sc">|&gt;</span></span>
-<span id="cb2-4"><a></a>  <span class="fu">mutate</span>(<span class="at">DEMO =</span> <span class="dv">1</span>)</span>
-<span id="cb2-5"><a></a>bpq <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">"BPQ_L"</span>) <span class="sc">|&gt;</span> <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">BPQ =</span> <span class="dv">1</span>)</span>
-<span id="cb2-6"><a></a>bpm <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">"BPXO_L"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-7"><a></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
-<span id="cb2-8"><a></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="fu">c</span>(BPAOARM, BPAOCSZ, <span class="fu">starts_with</span>(<span class="st">"BPXOPLS"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb2-9"><a></a>  <span class="fu">mutate</span>(<span class="at">BPXO =</span> <span class="dv">1</span>)</span>
-<span id="cb2-10"><a></a>ldl <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">"TRIGLY_L"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-11"><a></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
-<span id="cb2-12"><a></a>  <span class="fu">select</span>(SEQN, WTSAF2YR, LBDLDL) <span class="sc">|&gt;</span></span>
-<span id="cb2-13"><a></a>  <span class="fu">mutate</span>(<span class="at">TRIGLY =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-3"><a></a>  <span class="fu">select</span>(SEQN, RIDAGEYR, WTINT2YR, WTMEC2YR, SDMVPSU, SDMVSTRA) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a></a>  <span class="fu">mutate</span>(<span class="at">DEMO_file =</span> <span class="dv">1</span>)</span>
+<span id="cb2-5"><a></a>bpq <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">"BPQ_L"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-7"><a></a>  <span class="fu">select</span>(SEQN, BPQ020, BPQ080, BPQ150, BPQ101D) <span class="sc">|&gt;</span></span>
+<span id="cb2-8"><a></a>  <span class="fu">mutate</span>(<span class="at">BPQ_file =</span> <span class="dv">1</span>)</span>
+<span id="cb2-9"><a></a>bpm <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">"BPXO_L"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-10"><a></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-11"><a></a>  <span class="fu">select</span>(SEQN, <span class="fu">starts_with</span>(<span class="st">"BPXOSY"</span>), <span class="fu">starts_with</span>(<span class="st">"BPXODI"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-12"><a></a>  <span class="fu">mutate</span>(<span class="at">BPXO_file =</span> <span class="dv">1</span>)</span>
+<span id="cb2-13"><a></a>ldl <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">"TRIGLY_L"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-14"><a></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-15"><a></a>  <span class="fu">select</span>(SEQN, WTSAF2YR, LBDLDL) <span class="sc">|&gt;</span></span>
+<span id="cb2-16"><a></a>  <span class="fu">mutate</span>(<span class="at">TRIGLY_file =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="example-merge-the-data" class="slide level2">
@@ -439,17 +446,64 @@ Stephanie Zimmer, RTI International
 <span id="cb3-3"><a></a>  <span class="fu">full_join</span>(bpm, <span class="at">by =</span> <span class="st">"SEQN"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb3-4"><a></a>  <span class="fu">full_join</span>(ldl, <span class="at">by =</span> <span class="st">"SEQN"</span>)</span>
 <span id="cb3-5"><a></a></span>
-<span id="cb3-6"><a></a>nhanes_data <span class="sc">|&gt;</span> <span class="fu">count</span>(DEMO, BPQ, BPXO, TRIGLY)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-6"><a></a>nhanes_data <span class="sc">|&gt;</span> <span class="fu">count</span>(DEMO_file, BPQ_file, BPXO_file, TRIGLY_file)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["DEMO_file"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["BPQ_file"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["BPXO_file"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["TRIGLY_file"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["n"],"name":[5],"type":["int"],"align":["right"]}],"data":[{"1":"1","2":"1","3":"1","4":"1","5":"3701"},{"1":"1","2":"1","3":"1","4":"NA","5":"2914"},{"1":"1","2":"1","3":"NA","4":"NA","5":"1886"},{"1":"1","2":"NA","3":"1","4":"1","5":"295"},{"1":"1","2":"NA","3":"1","4":"NA","5":"891"},{"1":"1","2":"NA","3":"NA","4":"NA","5":"2246"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a><span class="fu">summary</span>(nhanes_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 5
-   DEMO   BPQ  BPXO TRIGLY     n
-  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;int&gt;
-1     1     1     1      1  3701
-2     1     1     1     NA  2914
-3     1     1    NA     NA  1886
-4     1    NA     1      1   295
-5     1    NA     1     NA   891
-6     1    NA    NA     NA  2246</code></pre>
+<pre><code>      SEQN           RIDAGEYR        WTINT2YR         WTMEC2YR     
+ Min.   :130378   Min.   : 0.00   Min.   :  4584   Min.   :     0  
+ 1st Qu.:133361   1st Qu.:13.00   1st Qu.: 14332   1st Qu.:     0  
+ Median :136344   Median :37.00   Median : 21670   Median : 21718  
+ Mean   :136344   Mean   :38.32   Mean   : 27404   Mean   : 27404  
+ 3rd Qu.:139327   3rd Qu.:62.00   3rd Qu.: 33831   3rd Qu.: 38341  
+ Max.   :142310   Max.   :80.00   Max.   :170968   Max.   :227108  
+                                                                   
+    SDMVPSU         SDMVSTRA       DEMO_file        BPQ020    
+ Min.   :1.000   Min.   :173.0   Min.   :1   Yes       :2969  
+ 1st Qu.:1.000   1st Qu.:176.0   1st Qu.:1   No        :5518  
+ Median :1.000   Median :180.0   Median :1   Refused   :   1  
+ Mean   :1.492   Mean   :179.9   Mean   :1   Don't know:  10  
+ 3rd Qu.:2.000   3rd Qu.:184.0   3rd Qu.:1   NAs       :3435  
+ Max.   :2.000   Max.   :187.0   Max.   :1                    
+                                                              
+        BPQ080            BPQ150           BPQ101D        BPQ_file   
+ Yes       :3096   Yes       :2442   Yes       :2126   Min.   :1     
+ No        :5348   No        : 523   No        :6339   1st Qu.:1     
+ Refused   :   1   Don't know:   4   Don't know:  33   Median :1     
+ Don't know:  53   NAs       :8964   NAs       :3435   Mean   :1     
+ NAs       :3435                                       3rd Qu.:1     
+                                                       Max.   :1     
+                                                       NAs    :3432  
+    BPXOSY1         BPXOSY2         BPXOSY3         BPXODI1      
+ Min.   : 61.0   Min.   : 59.0   Min.   : 50.0   Min.   : 33.00  
+ 1st Qu.:106.0   1st Qu.:106.0   1st Qu.:106.0   1st Qu.: 64.00  
+ Median :117.0   Median :116.0   Median :116.0   Median : 72.00  
+ Mean   :119.3   Mean   :119.1   Mean   :118.9   Mean   : 72.75  
+ 3rd Qu.:130.0   3rd Qu.:129.0   3rd Qu.:129.0   3rd Qu.: 80.00  
+ Max.   :232.0   Max.   :233.0   Max.   :232.0   Max.   :142.00  
+ NAs    :4416    NAs    :4428    NAs    :4453    NAs    :4416    
+    BPXODI2          BPXODI3         BPXO_file       WTSAF2YR     
+ Min.   : 32.00   Min.   : 24.00   Min.   :1      Min.   :     0  
+ 1st Qu.: 64.00   1st Qu.: 64.00   1st Qu.:1      1st Qu.: 29751  
+ Median : 71.00   Median : 71.00   Median :1      Median : 56643  
+ Mean   : 72.09   Mean   : 71.81   Mean   :1      Mean   : 70068  
+ 3rd Qu.: 79.00   3rd Qu.: 79.00   3rd Qu.:1      3rd Qu.: 95192  
+ Max.   :139.00   Max.   :136.00   Max.   :1      Max.   :561922  
+ NAs    :4428     NAs    :4453     NAs    :4132   NAs    :7937    
+     LBDLDL       TRIGLY_file  
+ Min.   :  3.0   Min.   :1     
+ 1st Qu.: 79.0   1st Qu.:1     
+ Median :102.0   Median :1     
+ Mean   :105.7   Mean   :1     
+ 3rd Qu.:129.0   3rd Qu.:1     
+ Max.   :314.0   Max.   :1     
+ NAs    :8453    NAs    :7937  </code></pre>
 </div>
 </div>
 <aside class="notes">
@@ -468,14 +522,39 @@ Stephanie Zimmer, RTI International
           display:block!important;
       }</style></aside>
 </section>
+<section id="estimation-notes" class="slide level2">
+<h2>Estimation notes</h2>
+<ul>
+<li>NCHS recommends using confidence intervals for proportions based on Korn &amp; Graubard (1998).</li>
+<li>This is implemented in R under the method of <code>"beta"</code></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>survey_prop_ci_nchs <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">na.rm =</span> <span class="cn">FALSE</span>, <span class="at">level =</span> <span class="fl">0.95</span>, <span class="at">deff =</span> <span class="cn">FALSE</span>) {</span>
+<span id="cb6-2"><a></a>  <span class="fu">survey_mean</span>(</span>
+<span id="cb6-3"><a></a>    x,</span>
+<span id="cb6-4"><a></a>    <span class="at">na.rm =</span> na.rm,</span>
+<span id="cb6-5"><a></a>    <span class="at">vartype =</span> <span class="st">"ci"</span>,</span>
+<span id="cb6-6"><a></a>    <span class="at">level =</span> level,</span>
+<span id="cb6-7"><a></a>    <span class="at">proportion =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb6-8"><a></a>    <span class="at">prop_method =</span> <span class="st">"beta"</span>,</span>
+<span id="cb6-9"><a></a>    <span class="at">deff =</span> deff</span>
+<span id="cb6-10"><a></a>  )</span>
+<span id="cb6-11"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+<aside><div>
+<p><a href="https://wwwn.cdc.gov/nchs/nhanes/tutorials/reliabilityofestimates.aspx">Reliability of estimates</a></p>
+<p><a href="https://wwwn.cdc.gov/nchs/nhanes/tutorials/varianceestimation.aspx">Variance estimation</a></p>
+</div></aside></section>
 <section id="example-similar-questions-different-data-different-weights" class="slide level2">
 <h2>Example: similar questions, different data, different weights</h2>
 <ol type="1">
 <li>Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high blood pressure?</li>
 <li>Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high cholesterol?</li>
-<li>Among those age 16+, what percentage of people have high blood pressure measurements? Definition: average systolic &gt;=130 or average diastolic &gt;=80</li>
-<li>Among those age 12+, what percentage of people have high LDL cholesterol? Definition: LDL &gt;= 100 mg/dL</li>
+<li>Among those age 16+, what percentage of people have high blood pressure measurements by whether they take BP medication? Definition: average systolic &gt;=130 or average diastolic &gt;=80</li>
+<li>Among those age 16+, what percentage of people have high LDL cholesterol? Definition: LDL &gt;= 100 mg/dL</li>
 </ol>
+
 <aside class="notes">
 <ul>
 <li>Which data do we use for each question? Which weight?</li>
@@ -495,7 +574,9 @@ Stephanie Zimmer, RTI International
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</section>
+<aside><div>
+<p><a href="https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx">Weighting details including selecting the correct weight</a></p>
+</div></aside></section>
 <section id="example-survey-design-objects" class="slide level2">
 <h2>Example: survey design objects</h2>
 <div class="panel-tabset">
@@ -503,17 +584,17 @@ Stephanie Zimmer, RTI International
 <div class="tab-content">
 <div id="tabset-1-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a>des_q <span class="ot">&lt;-</span> nhanes_data <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a></a>  <span class="fu">as_survey_design</span>(</span>
-<span id="cb5-3"><a></a>    <span class="at">ids =</span> SDMVPSU,</span>
-<span id="cb5-4"><a></a>    <span class="at">strata =</span> SDMVSTRA,</span>
-<span id="cb5-5"><a></a>    <span class="at">weights =</span> WTINT2YR,</span>
-<span id="cb5-6"><a></a>    <span class="at">nest =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-7"><a></a>    <span class="at">variables =</span> <span class="fu">c</span>(RIDAGEYR, <span class="fu">starts_with</span>(<span class="st">"BPQ"</span>))</span>
-<span id="cb5-8"><a></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb5-9"><a></a>  <span class="fu">filter</span>(RIDAGEYR <span class="sc">&gt;=</span> <span class="dv">16</span>)</span>
-<span id="cb5-10"><a></a></span>
-<span id="cb5-11"><a></a>des_q</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a>des_q <span class="ot">&lt;-</span> nhanes_data <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a></a>  <span class="fu">as_survey_design</span>(</span>
+<span id="cb7-3"><a></a>    <span class="at">ids =</span> SDMVPSU,</span>
+<span id="cb7-4"><a></a>    <span class="at">strata =</span> SDMVSTRA,</span>
+<span id="cb7-5"><a></a>    <span class="at">weights =</span> WTINT2YR,</span>
+<span id="cb7-6"><a></a>    <span class="at">nest =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb7-7"><a></a>    <span class="at">variables =</span> <span class="fu">c</span>(RIDAGEYR, <span class="fu">starts_with</span>(<span class="st">"BPQ"</span>))</span>
+<span id="cb7-8"><a></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-9"><a></a>  <span class="fu">filter</span>(RIDAGEYR <span class="sc">&gt;=</span> <span class="dv">16</span>)</span>
+<span id="cb7-10"><a></a></span>
+<span id="cb7-11"><a></a>des_q</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Stratified 1 - level Cluster Sampling design (with replacement)
 With (30) clusters.
@@ -523,26 +604,26 @@ Sampling variables:
   - strata: SDMVSTRA 
   - weights: WTINT2YR 
 Data variables: 
-  - RIDAGEYR (dbl), BPQ020 (fct), BPQ030 (fct), BPQ150 (fct), BPQ080 (fct),
-    BPQ101D (fct), BPQ (dbl)</code></pre>
+  - RIDAGEYR (dbl), BPQ020 (fct), BPQ080 (fct), BPQ150 (fct), BPQ101D (fct),
+    BPQ_file (dbl)</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-1-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a>des_e <span class="ot">&lt;-</span> nhanes_data <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a></a>  <span class="fu">mutate</span>(<span class="at">WTMEC2YR =</span> <span class="fu">na_if</span>(WTMEC2YR, <span class="dv">0</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a></a>  <span class="fu">as_survey_design</span>(</span>
-<span id="cb7-4"><a></a>    <span class="at">ids =</span> SDMVPSU,</span>
-<span id="cb7-5"><a></a>    <span class="at">strata =</span> SDMVSTRA,</span>
-<span id="cb7-6"><a></a>    <span class="at">weights =</span> WTMEC2YR,</span>
-<span id="cb7-7"><a></a>    <span class="at">nest =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-8"><a></a>    <span class="at">na_weights =</span> <span class="st">"allow"</span>,</span>
-<span id="cb7-9"><a></a>    <span class="at">variables =</span> <span class="fu">c</span>(RIDAGEYR, BPQ020, BPQ150, <span class="fu">starts_with</span>(<span class="st">"BPXO"</span>))</span>
-<span id="cb7-10"><a></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb7-11"><a></a>  <span class="fu">filter</span>(RIDAGEYR <span class="sc">&gt;=</span> <span class="dv">16</span>)</span>
-<span id="cb7-12"><a></a></span>
-<span id="cb7-13"><a></a>des_e</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a>des_e <span class="ot">&lt;-</span> nhanes_data <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a></a>  <span class="fu">mutate</span>(<span class="at">WTMEC2YR =</span> <span class="fu">na_if</span>(WTMEC2YR, <span class="dv">0</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a></a>  <span class="fu">as_survey_design</span>(</span>
+<span id="cb9-4"><a></a>    <span class="at">ids =</span> SDMVPSU,</span>
+<span id="cb9-5"><a></a>    <span class="at">strata =</span> SDMVSTRA,</span>
+<span id="cb9-6"><a></a>    <span class="at">weights =</span> WTMEC2YR,</span>
+<span id="cb9-7"><a></a>    <span class="at">nest =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb9-8"><a></a>    <span class="at">na_weights =</span> <span class="st">"allow"</span>,</span>
+<span id="cb9-9"><a></a>    <span class="at">variables =</span> <span class="fu">c</span>(RIDAGEYR, BPQ020, BPQ150, <span class="fu">starts_with</span>(<span class="st">"BPXO"</span>))</span>
+<span id="cb9-10"><a></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb9-11"><a></a>  <span class="fu">filter</span>(RIDAGEYR <span class="sc">&gt;=</span> <span class="dv">16</span>)</span>
+<span id="cb9-12"><a></a></span>
+<span id="cb9-13"><a></a>des_e</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Stratified 1 - level Cluster Sampling design (with replacement)
 With (30) clusters.
@@ -552,26 +633,26 @@ Sampling variables:
   - strata: SDMVSTRA 
   - weights: WTMEC2YR 
 Data variables: 
-  - RIDAGEYR (dbl), BPQ020 (fct), BPQ150 (fct), BPXOSY1 (dbl), BPXODI1 (dbl),
-    BPXOSY2 (dbl), BPXODI2 (dbl), BPXOSY3 (dbl), BPXODI3 (dbl), BPXO (dbl)</code></pre>
+  - RIDAGEYR (dbl), BPQ020 (fct), BPQ150 (fct), BPXOSY1 (dbl), BPXOSY2 (dbl),
+    BPXOSY3 (dbl), BPXODI1 (dbl), BPXODI2 (dbl), BPXODI3 (dbl), BPXO_file (dbl)</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-1-3">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a>des_l <span class="ot">&lt;-</span> nhanes_data <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a></a>  <span class="fu">mutate</span>(<span class="at">WTSAF2YR =</span> <span class="fu">na_if</span>(WTSAF2YR, <span class="dv">0</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb9-3"><a></a>  <span class="fu">as_survey_design</span>(</span>
-<span id="cb9-4"><a></a>    <span class="at">ids =</span> SDMVPSU,</span>
-<span id="cb9-5"><a></a>    <span class="at">strata =</span> SDMVSTRA,</span>
-<span id="cb9-6"><a></a>    <span class="at">weights =</span> WTSAF2YR,</span>
-<span id="cb9-7"><a></a>    <span class="at">nest =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-8"><a></a>    <span class="at">na_weights =</span> <span class="st">"allow"</span>,</span>
-<span id="cb9-9"><a></a>    <span class="at">variables =</span> <span class="fu">c</span>(RIDAGEYR, LBDLDL)</span>
-<span id="cb9-10"><a></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb9-11"><a></a>  <span class="fu">filter</span>(RIDAGEYR <span class="sc">&gt;=</span> <span class="dv">16</span>)</span>
-<span id="cb9-12"><a></a></span>
-<span id="cb9-13"><a></a>des_l</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a>des_l <span class="ot">&lt;-</span> nhanes_data <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a></a>  <span class="fu">mutate</span>(<span class="at">WTSAF2YR =</span> <span class="fu">na_if</span>(WTSAF2YR, <span class="dv">0</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a></a>  <span class="fu">as_survey_design</span>(</span>
+<span id="cb11-4"><a></a>    <span class="at">ids =</span> SDMVPSU,</span>
+<span id="cb11-5"><a></a>    <span class="at">strata =</span> SDMVSTRA,</span>
+<span id="cb11-6"><a></a>    <span class="at">weights =</span> WTSAF2YR,</span>
+<span id="cb11-7"><a></a>    <span class="at">nest =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb11-8"><a></a>    <span class="at">na_weights =</span> <span class="st">"allow"</span>,</span>
+<span id="cb11-9"><a></a>    <span class="at">variables =</span> <span class="fu">c</span>(RIDAGEYR, LBDLDL, BPQ101D)</span>
+<span id="cb11-10"><a></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb11-11"><a></a>  <span class="fu">filter</span>(RIDAGEYR <span class="sc">&gt;=</span> <span class="dv">16</span>)</span>
+<span id="cb11-12"><a></a></span>
+<span id="cb11-13"><a></a>des_l</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Stratified 1 - level Cluster Sampling design (with replacement)
 With (30) clusters.
@@ -581,7 +662,7 @@ Sampling variables:
   - strata: SDMVSTRA 
   - weights: WTSAF2YR 
 Data variables: 
-  - RIDAGEYR (dbl), LBDLDL (dbl)</code></pre>
+  - RIDAGEYR (dbl), LBDLDL (dbl), BPQ101D (fct)</code></pre>
 </div>
 </div>
 </div>
@@ -589,75 +670,86 @@ Data variables:
 </div>
 </section>
 <section id="example-interview-data-analysis" class="slide level2">
-<h2>Example: interview data analysis</h2>
+<h2>Example: Interview data analysis</h2>
 <ol type="1">
 <li>Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high blood pressure?</li>
 <li>Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high cholesterol?</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a>des_q <span class="sc">|&gt;</span></span>
-<span id="cb11-2"><a></a>  <span class="fu">mutate</span>(</span>
-<span id="cb11-3"><a></a>    <span class="at">told_high_bp =</span> <span class="fu">if_else</span>(BPQ020 <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Yes"</span>, <span class="st">"No"</span>), BPQ020 <span class="sc">==</span> <span class="st">"Yes"</span>, <span class="cn">NA</span>),</span>
-<span id="cb11-4"><a></a>    <span class="at">told_high_chol =</span> <span class="fu">if_else</span>(BPQ080 <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Yes"</span>, <span class="st">"No"</span>), BPQ080 <span class="sc">==</span> <span class="st">"Yes"</span>, <span class="cn">NA</span>),</span>
-<span id="cb11-5"><a></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb11-6"><a></a>  <span class="fu">summarize</span>(</span>
-<span id="cb11-7"><a></a>    <span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"told"</span>), <span class="sc">~</span><span class="fu">survey_mean</span>(.x, <span class="at">na.rm=</span><span class="cn">TRUE</span>)<span class="sc">*</span><span class="dv">100</span>)</span>
-<span id="cb11-8"><a></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 4
-  told_high_bp told_high_bp_se told_high_chol told_high_chol_se
-         &lt;dbl&gt;           &lt;dbl&gt;          &lt;dbl&gt;             &lt;dbl&gt;
-1         29.6           0.813           32.7             0.812</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a>des_q <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a></a>  <span class="fu">mutate</span>(</span>
+<span id="cb13-3"><a></a>    <span class="at">told_high_bp =</span> <span class="fu">if_else</span>(BPQ020 <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Yes"</span>, <span class="st">"No"</span>), BPQ020 <span class="sc">==</span> <span class="st">"Yes"</span>, <span class="cn">NA</span>),</span>
+<span id="cb13-4"><a></a>    <span class="at">told_high_chol =</span> <span class="fu">if_else</span>(BPQ080 <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Yes"</span>, <span class="st">"No"</span>), BPQ080 <span class="sc">==</span> <span class="st">"Yes"</span>, <span class="cn">NA</span>),</span>
+<span id="cb13-5"><a></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb13-6"><a></a>  <span class="fu">summarize</span>(</span>
+<span id="cb13-7"><a></a>    <span class="fu">across</span>(</span>
+<span id="cb13-8"><a></a>      <span class="fu">starts_with</span>(<span class="st">"told"</span>),</span>
+<span id="cb13-9"><a></a>      <span class="sc">~</span> <span class="fu">survey_prop_ci_nchs</span>(.x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb13-10"><a></a>    )</span>
+<span id="cb13-11"><a></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["told_high_bp"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["told_high_bp_low"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["told_high_bp_upp"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["told_high_chol"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["told_high_chol_low"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["told_high_chol_upp"],"name":[6],"type":["dbl"],"align":["right"]}],"data":[{"1":"29.62891","2":"27.90015","3":"31.40251","4":"32.69475","5":"30.96482","6":"34.46064"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>
 <section id="example-exam-data-analysis" class="slide level2">
-<h2>Example: exam data analysis</h2>
+<h2>Example: Exam data analysis</h2>
 <ol start="3" type="1">
 <li>Among those age 16+, what percentage of people have high blood pressure measurements by whether they take BP medication? Definition: average systolic &gt;=130 or average diastolic &gt;=80</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a>des_e <span class="sc">|&gt;</span></span>
-<span id="cb13-2"><a></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(BPXOSY1)) <span class="sc">|&gt;</span></span>
-<span id="cb13-3"><a></a>  <span class="fu">mutate</span>(</span>
-<span id="cb13-4"><a></a>    <span class="at">meas_high_bp =</span> <span class="fu">when_any</span>(BPXOSY1 <span class="sc">&gt;=</span> <span class="dv">130</span>, BPXODI1 <span class="sc">&gt;=</span> <span class="dv">80</span>, BPXOSY2 <span class="sc">&gt;=</span> <span class="dv">130</span>, BPXODI2 <span class="sc">&gt;=</span> <span class="dv">80</span>, BPXOSY3 <span class="sc">&gt;=</span> <span class="dv">130</span>, BPXODI3 <span class="sc">&gt;=</span> <span class="dv">80</span>, <span class="at">na_rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb13-5"><a></a>    <span class="at">BP_meds =</span> <span class="fu">if_else</span>(BPQ020 <span class="sc">==</span> <span class="st">"Yes"</span>, BPQ150, <span class="st">"No"</span>) <span class="sc">|&gt;</span> <span class="fu">factor</span>(<span class="at">levels=</span><span class="fu">c</span>(<span class="st">"Yes"</span>, <span class="st">"No"</span>, <span class="st">"Don't know"</span>))</span>
-<span id="cb13-6"><a></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb13-7"><a></a>  <span class="fu">group_by</span>(BP_meds) <span class="sc">|&gt;</span></span>
-<span id="cb13-8"><a></a>  <span class="fu">cascade</span>(</span>
-<span id="cb13-9"><a></a>    <span class="at">n =</span> <span class="fu">unweighted</span>(<span class="fu">n</span>()),</span>
-<span id="cb13-10"><a></a>    <span class="at">meas_high_bp =</span> <span class="fu">survey_mean</span>(meas_high_bp<span class="sc">*</span><span class="dv">100</span>),</span>
-<span id="cb13-11"><a></a>    <span class="at">.fill=</span><span class="st">"**Total**"</span></span>
-<span id="cb13-12"><a></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 4
-  BP_meds        n meas_high_bp meas_high_bp_se
-  &lt;fct&gt;      &lt;int&gt;        &lt;dbl&gt;           &lt;dbl&gt;
-1 Yes         1857         67.7            1.46
-2 No          4531         39.6            1.07
-3 Don't know     3         28.9           25.2 
-4 **Total**   6391         46.2            1.01</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a>des_e <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a></a>  <span class="fu">mutate</span>(</span>
+<span id="cb14-3"><a></a>    <span class="at">mean_sys =</span> <span class="fu">rowMeans</span>(<span class="fu">pick</span>(<span class="fu">starts_with</span>(<span class="st">"BPXOSY"</span>)), <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb14-4"><a></a>    <span class="at">mean_dia =</span> <span class="fu">rowMeans</span>(<span class="fu">pick</span>(<span class="fu">starts_with</span>(<span class="st">"BPXODI"</span>)), <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb14-5"><a></a>    <span class="at">meas_high_bp =</span> mean_sys <span class="sc">&gt;=</span> <span class="dv">130</span> <span class="sc">|</span> mean_dia <span class="sc">&gt;=</span> <span class="dv">80</span>,</span>
+<span id="cb14-6"><a></a>    <span class="at">BP_meds =</span> <span class="fu">if_else</span>(BPQ020 <span class="sc">==</span> <span class="st">"Yes"</span>, BPQ150, <span class="st">"No"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-7"><a></a>      <span class="fu">factor</span>(<span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Yes"</span>, <span class="st">"No"</span>, <span class="st">"Don't know"</span>))</span>
+<span id="cb14-8"><a></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb14-9"><a></a>  <span class="fu">group_by</span>(BP_meds) <span class="sc">|&gt;</span></span>
+<span id="cb14-10"><a></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(meas_high_bp)) <span class="sc">|&gt;</span></span>
+<span id="cb14-11"><a></a>  <span class="fu">cascade</span>(</span>
+<span id="cb14-12"><a></a>    <span class="at">n =</span> <span class="fu">unweighted</span>(<span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(meas_high_bp))),</span>
+<span id="cb14-13"><a></a>    <span class="at">meas_high_bp =</span> <span class="fu">survey_mean</span>(meas_high_bp <span class="sc">*</span> <span class="dv">100</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>, <span class="at">deff =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb14-14"><a></a>    <span class="at">.fill =</span> <span class="st">"**Total**"</span></span>
+<span id="cb14-15"><a></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb14-16"><a></a>  <span class="fu">mutate</span>(<span class="at">n_eff =</span> <span class="fu">pmin</span>(n, n <span class="sc">/</span> meas_high_bp_deff))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["BP_meds"],"name":[1],"type":["fct"],"align":["left"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]},{"label":["meas_high_bp"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["meas_high_bp_se"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["meas_high_bp_deff"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["n_eff"],"name":[6],"type":["dbl"],"align":["right"]}],"data":[{"1":"Yes","2":"1857","3":"59.36064","4":"1.4085419","5":"1.5264607","6":"1216.540"},{"1":"No","2":"4531","3":"29.48485","4":"0.9768094","5":"2.0789625","6":"2179.452"},{"1":"Don't know","2":"3","3":"28.86278","4":"25.2443590","5":"0.6207778","6":"3.000"},{"1":"**Total**","2":"6391","3":"36.50202","4":"0.9671372","5":"2.5787617","6":"2478.321"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section>
 <section id="example-lab-data-analysis" class="slide level2">
-<h2>Example: lab data analysis</h2>
+<h2>Example: Lab data analysis</h2>
 <ol start="4" type="1">
-<li>Among those age 12+, what percentage of people have high LDL cholesterol? Definition: LDL &gt;= 100 mg/dL</li>
+<li>Among those age 16+, what percentage of people have high LDL cholesterol by whether they take medication? Definition: LDL &gt;= 100 mg/dL</li>
 </ol>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a>des_l <span class="sc">|&gt;</span></span>
 <span id="cb15-2"><a></a>  <span class="fu">mutate</span>(</span>
 <span id="cb15-3"><a></a>    <span class="at">high_ldl =</span> LBDLDL <span class="sc">&gt;=</span> <span class="dv">100</span></span>
 <span id="cb15-4"><a></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb15-5"><a></a>  <span class="fu">summarize</span>(</span>
-<span id="cb15-6"><a></a>    <span class="at">lab_high_ldl =</span> <span class="fu">survey_mean</span>(high_ldl<span class="sc">*</span><span class="dv">100</span>, <span class="at">na.rm=</span><span class="cn">TRUE</span>)</span>
-<span id="cb15-7"><a></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 2
-  lab_high_ldl lab_high_ldl_se
-         &lt;dbl&gt;           &lt;dbl&gt;
-1         57.7            1.06</code></pre>
+<span id="cb15-5"><a></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(high_ldl)) <span class="sc">|&gt;</span></span>
+<span id="cb15-6"><a></a>  <span class="fu">group_by</span>(BPQ101D) <span class="sc">|&gt;</span></span>
+<span id="cb15-7"><a></a>  <span class="fu">cascade</span>(</span>
+<span id="cb15-8"><a></a>    <span class="at">n =</span> <span class="fu">unweighted</span>(<span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(high_ldl))),</span>
+<span id="cb15-9"><a></a>    <span class="at">lab_high_ldl =</span> <span class="fu">survey_mean</span>(high_ldl <span class="sc">*</span> <span class="dv">100</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>, <span class="at">deff =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb15-10"><a></a>    <span class="at">.fill =</span> <span class="st">"**Total**"</span></span>
+<span id="cb15-11"><a></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["BPQ101D"],"name":[1],"type":["fct"],"align":["left"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]},{"label":["lab_high_ldl"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["lab_high_ldl_se"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["lab_high_ldl_deff"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"Yes","2":"815","3":"33.99413","4":"2.078566","5":"1.5673730"},{"1":"No","2":"2182","3":"64.08732","4":"1.273734","5":"1.5374385"},{"1":"Don't know","2":"11","3":"6.44110","4":"7.140613","5":"0.8461189"},{"1":"**Total**","2":"3008","3":"57.66244","4":"1.060264","5":"1.3846753"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
 </div>
 </div>
 </section></section>

@@ -7,6 +7,7 @@ format:
         width: 1920
         height: 1080
         margin: 0.1
+        df-print: paged
 slide-number: true
 execute: 
   echo: true
@@ -94,7 +95,7 @@ execute:
 - Eligible people include those living in the DU as a primary residence. Must be part of the civilian, non-institutionalized population of the US. Active duty military are excluded
 :::
 
-# A bit of R
+# Data & Analysis
 
 ## Data structure & weights
 
@@ -135,17 +136,20 @@ library(srvyr)
 
 demo <- nhanes("DEMO_L") |>
   as_tibble() |>
-  select(SEQN, RIDSTATR, RIDAGEYR, WTINT2YR, WTMEC2YR, SDMVPSU, SDMVSTRA) |>
-  mutate(DEMO = 1)
-bpq <- nhanes("BPQ_L") |> as_tibble() |> mutate(BPQ = 1)
+  select(SEQN, RIDAGEYR, WTINT2YR, WTMEC2YR, SDMVPSU, SDMVSTRA) |>
+  mutate(DEMO_file = 1)
+bpq <- nhanes("BPQ_L") |>
+  as_tibble() |>
+  select(SEQN, BPQ020, BPQ080, BPQ150, BPQ101D) |>
+  mutate(BPQ_file = 1)
 bpm <- nhanes("BPXO_L") |>
   as_tibble() |>
-  select(-c(BPAOARM, BPAOCSZ, starts_with("BPXOPLS"))) |>
-  mutate(BPXO = 1)
+  select(SEQN, starts_with("BPXOSY"), starts_with("BPXODI")) |>
+  mutate(BPXO_file = 1)
 ldl <- nhanes("TRIGLY_L") |>
   as_tibble() |>
   select(SEQN, WTSAF2YR, LBDLDL) |>
-  mutate(TRIGLY = 1)
+  mutate(TRIGLY_file = 1)
 ```
 
 ## Example: Merge the data
@@ -158,19 +162,52 @@ nhanes_data <- demo |>
   full_join(bpm, by = "SEQN") |>
   full_join(ldl, by = "SEQN")
 
-nhanes_data |> count(DEMO, BPQ, BPXO, TRIGLY)
+nhanes_data |> count(DEMO_file, BPQ_file, BPXO_file, TRIGLY_file)
+
+summary(nhanes_data)
 ```
 
 ::: {.notes}
 - Everyone is on DEMO, BPQ is only age 16+, BPXO is age 8+, LDL is a subsample of age 12+ with fasting blood draw
 :::
 
+## Estimation notes
+
+- NCHS recommends using confidence intervals for proportions based on Korn & Graubard (1998). 
+- This is implemented in R under the method of `"beta"`
+
+```{r}
+#| label: nchs-cis
+
+survey_prop_ci_nchs <- function(x, na.rm = FALSE, level = 0.95, deff = FALSE) {
+  survey_mean(
+    x,
+    na.rm = na.rm,
+    vartype = "ci",
+    level = level,
+    proportion = TRUE,
+    prop_method = "beta",
+    deff = deff
+  )
+}
+```
+
+::: aside
+[Reliability of estimates](https://wwwn.cdc.gov/nchs/nhanes/tutorials/reliabilityofestimates.aspx)
+
+[Variance estimation](https://wwwn.cdc.gov/nchs/nhanes/tutorials/varianceestimation.aspx)
+:::
+
 ## Example: similar questions, different data, different weights
 
 1. Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high blood pressure?
 2. Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high cholesterol?
-3. Among those age 16+, what percentage of people have high blood pressure measurements? Definition: average systolic >=130 or average diastolic >=80
-4. Among those age 12+, what percentage of people have high LDL cholesterol? Definition: LDL >= 100 mg/dL
+3. Among those age 16+, what percentage of people have high blood pressure measurements by whether they take BP medication? Definition: average systolic >=130 or average diastolic >=80
+4. Among those age 16+, what percentage of people have high LDL cholesterol? Definition: LDL >= 100 mg/dL
+
+::: aside
+[Weighting details including selecting the correct weight](https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx)
+:::
 
 ::: {.notes}
 - Which data do we use for each question? Which weight?
@@ -234,7 +271,7 @@ des_l <- nhanes_data |>
     weights = WTSAF2YR,
     nest = TRUE,
     na_weights = "allow",
-    variables = c(RIDAGEYR, LBDLDL)
+    variables = c(RIDAGEYR, LBDLDL, BPQ101D)
   ) |>
   filter(RIDAGEYR >= 16)
 
@@ -243,7 +280,7 @@ des_l
 
 :::
 
-## Example: interview data analysis
+## Example: Interview data analysis
 
 1. Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high blood pressure?
 2. Among those age 16+, what is the percentage of people who have ever been told by a doctor that they have high cholesterol?
@@ -257,11 +294,14 @@ des_q |>
     told_high_chol = if_else(BPQ080 %in% c("Yes", "No"), BPQ080 == "Yes", NA),
   ) |>
   summarize(
-    across(starts_with("told"), ~survey_mean(.x, na.rm=TRUE)*100)
+    across(
+      starts_with("told"),
+      ~ survey_prop_ci_nchs(.x, na.rm = TRUE) * 100
+    )
   )
 ```
 
-## Example: exam data analysis
+## Example: Exam data analysis
 
 3. Among those age 16+, what percentage of people have high blood pressure measurements by whether they take BP medication? Definition: average systolic >=130 or average diastolic >=80
 
@@ -269,25 +309,26 @@ des_q |>
 #| label: meas-bp
 
 des_e |>
-  filter(!is.na(BPXOSY1)) |>
   mutate(
-    meas_high_bp = when_any(BPXOSY1 >= 130, BPXODI1 >= 80, BPXOSY2 >= 130, BPXODI2 >= 80, BPXOSY3 >= 130, BPXODI3 >= 80, na_rm = TRUE),
-    BP_meds = if_else(BPQ020 == "Yes", BPQ150, "No") |> factor(levels=c("Yes", "No", "Don't know"))
+    mean_sys = rowMeans(pick(starts_with("BPXOSY")), na.rm = TRUE),
+    mean_dia = rowMeans(pick(starts_with("BPXODI")), na.rm = TRUE),
+    meas_high_bp = mean_sys >= 130 | mean_dia >= 80,
+    BP_meds = if_else(BPQ020 == "Yes", BPQ150, "No") |>
+      factor(levels = c("Yes", "No", "Don't know"))
   ) |>
   group_by(BP_meds) |>
+  filter(!is.na(meas_high_bp)) |>
   cascade(
-    n = unweighted(n()),
-    meas_high_bp = survey_mean(meas_high_bp*100),
-    .fill="**Total**"
-  )
+    n = unweighted(sum(!is.na(meas_high_bp))),
+    meas_high_bp = survey_mean(meas_high_bp * 100, na.rm = TRUE, deff = TRUE),
+    .fill = "**Total**"
+  ) |>
+  mutate(n_eff = pmin(n, n / meas_high_bp_deff))
 ```
 
+## Example: Lab data analysis
 
-## Example: lab data analysis
-
-4. Among those age 12+, what percentage of people have high LDL cholesterol? Definition: LDL >= 100 mg/dL
-
-TODO: ADD BY ANALYSIS
+4. Among those age 16+, what percentage of people have high LDL cholesterol by whether they take medication? Definition: LDL >= 100 mg/dL
 
 ```{r}
 #| label: lab-ldl
@@ -296,8 +337,12 @@ des_l |>
   mutate(
     high_ldl = LBDLDL >= 100
   ) |>
-  summarize(
-    lab_high_ldl = survey_mean(high_ldl*100, na.rm=TRUE)
+  filter(!is.na(high_ldl)) |>
+  group_by(BPQ101D) |>
+  cascade(
+    n = unweighted(sum(!is.na(high_ldl))),
+    lab_high_ldl = survey_mean(high_ldl * 100, na.rm = TRUE, deff = TRUE),
+    .fill = "**Total**"
   )
 ```
 

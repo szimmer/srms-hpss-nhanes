@@ -2416,9 +2416,9 @@
     },
     "nhanesA": {
       "Package": "nhanesA",
-      "Version": "1.4.2",
-      "Source": "GitHub",
-      "Date": "2026-02-11",
+      "Version": "1.4.1",
+      "Source": "Repository",
+      "Date": "2025-10-12",
       "Title": "NHANES Data Retrieval",
       "Authors@R": "c(person(given = \"Christopher\", family = \"Endres\", role = \"aut\", email = \"cjendres1@gmail.com\", comment = \"original author\"), person(given=\"Laha\",  family=\"Ale\", role = \"aut\",  email=\"ainilaha@gmail.com\",  comment = c(ORCID = \"0000-0002-4070-5289\")), person(given=\"Robert\", family=\"Gentleman\", role = \"aut\",  email= \"robert_gentleman@g.harvard.edu\", comment = c(ORCID = \"0000-0003-4505-9893\")), person(given=\"Deepayan\",  family=\"Sarkar\", role = c(\"aut\", \"cre\"), email=\"deepayan.sarkar@r-project.org\", comment = c(ORCID = \"0000-0003-4107-1553\")))",
       "BugReports": "https://github.com/cjendres1/nhanes/issues",
@@ -2450,16 +2450,10 @@
       ],
       "VignetteBuilder": "knitr",
       "RoxygenNote": "7.3.3",
-      "RemoteType": "github",
-      "RemoteHost": "api.github.com",
-      "RemoteRepo": "nhanes",
-      "RemoteUsername": "szimmer",
-      "RemotePkgRef": "szimmer/nhanes@fix-2021-2023-cycle-lookup",
-      "RemoteRef": "fix-2021-2023-cycle-lookup",
-      "RemoteSha": "55b3c8e3867fc239cb33fd1924f33ab13d965576",
       "NeedsCompilation": "no",
       "Author": "Christopher Endres [aut] (original author), Laha Ale [aut] (ORCID: <https://orcid.org/0000-0002-4070-5289>), Robert Gentleman [aut] (ORCID: <https://orcid.org/0000-0003-4505-9893>), Deepayan Sarkar [aut, cre] (ORCID: <https://orcid.org/0000-0003-4107-1553>)",
-      "Maintainer": "Deepayan Sarkar <deepayan.sarkar@r-project.org>"
+      "Maintainer": "Deepayan Sarkar <deepayan.sarkar@r-project.org>",
+      "Repository": "CRAN"
     },
     "numDeriv": {
       "Package": "numDeriv",
