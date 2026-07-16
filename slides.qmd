@@ -17,7 +17,44 @@ execute:
   include: true
 ---
 
+# {.center}
+
+Views expressed are my own. The opinions expressed here belong solely to me and do not reflect the views of RTI International, NCHS, CDC, HHS, or the US Government.
+
 # Introduction
+
+## About me
+
+:::: {.columns}
+
+
+::: {.column width = "60%"}
+Education
+
+- BS Statistics, NC State University
+- PhD Statistics, Iowa State University
+
+Favorite statistical areas
+
+- Sample design
+- Small area estimation
+- Weighting
+- R programming & open-source contribution
+
+Other things
+
+- ASA Section Rep for SRMS
+- Active R-Ladies and NC ASA Member
+- Love to travel
+- Have a very lazy office mate
+
+:::
+
+::: {.column width = "40%"}
+![](img/big-stretch.jpg){fig-alt="Photo of a black and white dog on a brown couch laying on their back with front legs in the air."}
+:::
+::::
+
 
 ## NHANES History
 

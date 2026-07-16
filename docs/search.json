@@ -1,5 +1,12 @@
 [
   {
+    "objectID": "slides.html#about-me",
+    "href": "slides.html#about-me",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "About me",
+    "text": "About me\n\n\nEducation\n\nBS Statistics, NC State University\nPhD Statistics, Iowa State University\n\nFavorite statistical areas\n\nSample design\nSmall area estimation\nWeighting\nR programming & open-source contribution\n\nOther things\n\nASA Section Rep for SRMS\nActive R-Ladies and NC ASA Member\nLove to travel\nHave a very lazy office mate"
+  },
+  {
     "objectID": "slides.html#nhanes-history",
     "href": "slides.html#nhanes-history",
     "title": "NHANES: Design, data, and analysis",
@@ -77,6 +84,13 @@
     "text": "Example: Merge the data\n\nnhanes_data &lt;- demo |&gt;\n  full_join(bpq, by = \"SEQN\") |&gt;\n  full_join(bpm, by = \"SEQN\") |&gt;\n  full_join(ldl, by = \"SEQN\")\n\nnhanes_data |&gt; count(DEMO_file, BPQ_file, BPXO_file, TRIGLY_file)\n\n\n  \n\n\nsummary(nhanes_data)\n\n      SEQN           RIDAGEYR        WTINT2YR         WTMEC2YR     \n Min.   :130378   Min.   : 0.00   Min.   :  4584   Min.   :     0  \n 1st Qu.:133361   1st Qu.:13.00   1st Qu.: 14332   1st Qu.:     0  \n Median :136344   Median :37.00   Median : 21670   Median : 21718  \n Mean   :136344   Mean   :38.32   Mean   : 27404   Mean   : 27404  \n 3rd Qu.:139327   3rd Qu.:62.00   3rd Qu.: 33831   3rd Qu.: 38341  \n Max.   :142310   Max.   :80.00   Max.   :170968   Max.   :227108  \n                                                                   \n    SDMVPSU         SDMVSTRA       DEMO_file        BPQ020    \n Min.   :1.000   Min.   :173.0   Min.   :1   Yes       :2969  \n 1st Qu.:1.000   1st Qu.:176.0   1st Qu.:1   No        :5518  \n Median :1.000   Median :180.0   Median :1   Refused   :   1  \n Mean   :1.492   Mean   :179.9   Mean   :1   Don't know:  10  \n 3rd Qu.:2.000   3rd Qu.:184.0   3rd Qu.:1   NAs       :3435  \n Max.   :2.000   Max.   :187.0   Max.   :1                    \n                                                              \n        BPQ080            BPQ150           BPQ101D        BPQ_file   \n Yes       :3096   Yes       :2442   Yes       :2126   Min.   :1     \n No        :5348   No        : 523   No        :6339   1st Qu.:1     \n Refused   :   1   Don't know:   4   Don't know:  33   Median :1     \n Don't know:  53   NAs       :8964   NAs       :3435   Mean   :1     \n NAs       :3435                                       3rd Qu.:1     \n                                                       Max.   :1     \n                                                       NAs    :3432  \n    BPXOSY1         BPXOSY2         BPXOSY3         BPXODI1      \n Min.   : 61.0   Min.   : 59.0   Min.   : 50.0   Min.   : 33.00  \n 1st Qu.:106.0   1st Qu.:106.0   1st Qu.:106.0   1st Qu.: 64.00  \n Median :117.0   Median :116.0   Median :116.0   Median : 72.00  \n Mean   :119.3   Mean   :119.1   Mean   :118.9   Mean   : 72.75  \n 3rd Qu.:130.0   3rd Qu.:129.0   3rd Qu.:129.0   3rd Qu.: 80.00  \n Max.   :232.0   Max.   :233.0   Max.   :232.0   Max.   :142.00  \n NAs    :4416    NAs    :4428    NAs    :4453    NAs    :4416    \n    BPXODI2          BPXODI3         BPXO_file       WTSAF2YR     \n Min.   : 32.00   Min.   : 24.00   Min.   :1      Min.   :     0  \n 1st Qu.: 64.00   1st Qu.: 64.00   1st Qu.:1      1st Qu.: 29751  \n Median : 71.00   Median : 71.00   Median :1      Median : 56643  \n Mean   : 72.09   Mean   : 71.81   Mean   :1      Mean   : 70068  \n 3rd Qu.: 79.00   3rd Qu.: 79.00   3rd Qu.:1      3rd Qu.: 95192  \n Max.   :139.00   Max.   :136.00   Max.   :1      Max.   :561922  \n NAs    :4428     NAs    :4453     NAs    :4132   NAs    :7937    \n     LBDLDL       TRIGLY_file  \n Min.   :  3.0   Min.   :1     \n 1st Qu.: 79.0   1st Qu.:1     \n Median :102.0   Median :1     \n Mean   :105.7   Mean   :1     \n 3rd Qu.:129.0   3rd Qu.:1     \n Max.   :314.0   Max.   :1     \n NAs    :8453    NAs    :7937  \n\n\n\n\nEveryone is on DEMO, BPQ is only age 16+, BPXO is age 8+, LDL is a subsample of age 12+ with fasting blood draw"
   },
   {
+    "objectID": "slides.html#estimation-notes",
+    "href": "slides.html#estimation-notes",
+    "title": "NHANES: Design, data, and analysis",
+    "section": "Estimation notes",
+    "text": "Estimation notes\n\nNCHS recommends using confidence intervals for proportions based on Korn & Graubard (1998).\nThis is implemented in R under the method of \"beta\"\n\n\nsurvey_prop_ci_nchs &lt;- function(x, na.rm = FALSE, level = 0.95, deff = FALSE) {\n  survey_mean(\n    x,\n    na.rm = na.rm,\n    vartype = \"ci\",\n    level = level,\n    proportion = TRUE,\n    prop_method = \"beta\",\n    deff = deff\n  )\n}\n\n\n\nReliability of estimates\nVariance estimation"
+  },
+  {
     "objectID": "slides.html#example-similar-questions-different-data-different-weights",
     "href": "slides.html#example-similar-questions-different-data-different-weights",
     "title": "NHANES: Design, data, and analysis",
@@ -124,12 +138,5 @@
     "title": "INTERSECTIONS - NHANES - Perspectives of Survey Methodology and Health Policy",
     "section": "",
     "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
-  },
-  {
-    "objectID": "slides.html#estimation-notes",
-    "href": "slides.html#estimation-notes",
-    "title": "NHANES: Design, data, and analysis",
-    "section": "Estimation notes",
-    "text": "Estimation notes\n\nNCHS recommends using confidence intervals for proportions based on Korn & Graubard (1998).\nThis is implemented in R under the method of \"beta\"\n\n\nsurvey_prop_ci_nchs &lt;- function(x, na.rm = FALSE, level = 0.95, deff = FALSE) {\n  survey_mean(\n    x,\n    na.rm = na.rm,\n    vartype = \"ci\",\n    level = level,\n    proportion = TRUE,\n    prop_method = \"beta\",\n    deff = deff\n  )\n}\n\n\n\nReliability of estimates\nVariance estimation"
   }
 ]
